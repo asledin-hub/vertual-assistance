@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f2f2fe;
+  --color-canvas-deep: #e8e8fb;
+  --color-ink: #0b1533;
+  --color-ink-soft: #5c6580;
+  --color-ink-muted: #8b93a8;
+  --color-navy: #08153c;
+  --color-navy-soft: #0e1c4a;
+  --color-primary: #4b71fa;
+  --color-primary-strong: #3d5ff0;
+  --color-primary-soft: #799dfc;
+  --color-periwinkle: #bac0f3;
+  --color-lilac: #efeffe;
+  --color-line: #e7e8f4;
+  --color-mint: #2fa873;
+  --color-mint-soft: #e8f9f1;
+  --color-amber: #c98a1a;
+  --color-amber-soft: #fdf4e3;
+  --color-urgent: #e0453a;
+  --color-urgent-soft: #feeceb;
+
+  --font-sans: var(--font-poppins), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --shadow-card: 0 24px 48px -34px rgb(8 21 60 / 0.4), 0 2px 6px -2px rgb(8 21 60 / 0.04);
+  --shadow-pop: 0 24px 60px -24px rgb(8 21 60 / 0.35), 0 2px 8px -2px rgb(8 21 60 / 0.06);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 0.68, 0, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-toast-in: toast-in 0.28s cubic-bezier(0.22, 0.68, 0, 1) both;
+  --animate-pulse-soft: pulse-soft 2.8s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgb(47 168 115 / 0.35);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 4px rgb(47 168 115 / 0);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #dbe3ff;
+    color: var(--color-ink);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .app-surface {
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0) 60%),
+      radial-gradient(60% 50% at 0% 100%, rgb(186 192 243 / 0.28) 0%, rgb(186 192 243 / 0) 65%),
+      var(--color-canvas);
+  }
+
+  .sidebar-glow {
+    background:
+      radial-gradient(120% 70% at 0% 0%, rgb(75 113 250 / 0.4) 0%, rgb(75 113 250 / 0) 58%),
+      radial-gradient(120% 70% at 100% 100%, rgb(124 92 252 / 0.26) 0%, rgb(124 92 252 / 0) 62%),
+      #08153c;
+  }
+
+  .focus-card {
+    background:
+      radial-gradient(130% 120% at 0% 0%, rgb(75 113 250 / 0.5) 0%, rgb(75 113 250 / 0.06) 58%),
+      rgb(255 255 255 / 0.04);
+  }
+
+  .insight-card {
+    background:
+      radial-gradient(110% 80% at 0% 0%, rgb(75 113 250 / 0.38) 0%, rgb(75 113 250 / 0) 55%),
+      radial-gradient(110% 90% at 100% 100%, rgb(124 92 252 / 0.42) 0%, rgb(124 92 252 / 0) 58%),
+      linear-gradient(160deg, #0b1a47 0%, #101f52 45%, #241f61 100%);
+  }
+
+  .panel {
+    background-color: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(139 147 168 / 0.35) transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(139 147 168 / 0.32);
+    border-radius: 999px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Arabic reads better without the tight Latin display tracking. */
+[dir="rtl"] {
+  --font-sans: var(--font-cairo), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cairo), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .font-display {
+  letter-spacing: normal;
+}
+

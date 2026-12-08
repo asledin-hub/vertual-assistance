@@ -1,0 +1,158 @@
+"use client";
+
+import { useState } from "react";
+import { Check, ListChecks } from "lucide-react";
+import type { Task } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { useFitCount } from "@/hooks/use-fit-count";
+import { Panel } from "@/components/ui/panel";
+import { useToast } from "@/components/ui/toast";
+import { useI18n } from "@/i18n/provider";
+import { PanelHeader } from "./panel-header";
+import { PanelFooter } from "./panel-footer";
+
+const ROW_HEIGHT = 52;
+
+export function TasksPanel({
+  items,
+  className,
+}: {
+  items: Task[];
+  className?: string;
+}) {
+  const [tasks, setTasks] = useState<Task[]>(items);
+  const { ref, fit } = useFitCount(tasks.length, ROW_HEIGHT);
+  const { toast } = useToast();
+  const { t } = useI18n();
+
+  const visible = tasks.slice(0, fit);
+  const doneCount = tasks.filter((task) => task.done).length;
+  const openCount = tasks.length - doneCount;
+  const dueSoon = tasks.filter(
+    (task) => !task.done && task.dueInDays >= 0 && task.dueInDays <= 2,
+  ).length;
+  const progress = Math.round((doneCount / tasks.length) * 100);
+
+  function toggleTask(task: Task) {
+    const nextDone = !task.done;
+    setTasks((prev) =>
+      prev.map((entry) =>
+        entry.id === task.id ? { ...entry, done: nextDone } : entry,
+      ),
+    );
+
+    toast({
+      title: nextDone
+        ? t("panel.tasks.completedTitle")
+        : t("panel.tasks.reopenedTitle"),
+      description: nextDone
+        ? t("panel.tasks.completedBody", { title: task.title })
+        : t("panel.tasks.reopenedBody", { title: task.title }),
+      tone: nextDone ? "mint" : "amber",
+    });
+  }
+
+  return (
+    <Panel
+      className={cn(
+        "animate-fade-up overflow-hidden [animation-delay:180ms]",
+        className,
+      )}
+    >
+      <PanelHeader
+        icon={<ListChecks className="size-[18px]" />}
+        tone="amber"
+        title={t("panel.tasks.title")}
+        subtitle={t("panel.tasks.subtitle", {
+          open: openCount,
+          done: doneCount,
+        })}
+        count={dueSoon}
+        countLabel={t("panel.tasks.countLabel")}
+      />
+
+      <div className="px-4 pt-2.5 sm:px-5">
+        <p className="text-[11.5px] leading-relaxed text-ink-soft">
+          {t("panel.tasks.description")}
+        </p>
+
+        <div
+          className="mt-2 h-1 overflow-hidden rounded-full bg-line"
+          role="progressbar"
+          aria-label={t("panel.tasks.progressAria")}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+        >
+          <div
+            className="h-full rounded-full bg-[linear-gradient(90deg,#4b71fa,#40c080)] transition-[width] duration-500"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+
+      <div ref={ref} className="mt-1.5 min-h-0 flex-1 overflow-hidden px-1.5">
+        <ul>
+          {visible.map((task) => (
+            <li key={task.id}>
+              <button
+                type="button"
+                onClick={() => toggleTask(task)}
+                aria-pressed={task.done}
+                className="group flex h-[52px] w-full items-center gap-2.5 rounded-xl px-2 text-start transition-colors hover:bg-[#f6f7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
+              >
+                <span
+                  className={cn(
+                    "flex size-[18px] shrink-0 items-center justify-center rounded-[6px] border transition-colors",
+                    task.done
+                      ? "border-[#2fa873] bg-[#2fa873] text-white"
+                      : "border-[#d6d9e8] bg-white group-hover:border-primary/50",
+                  )}
+                >
+                  {task.done ? (
+                    <Check className="size-3" strokeWidth={3} />
+                  ) : null}
+                </span>
+
+                <span className="min-w-0 flex-1">
+                  <span
+                    className={cn(
+                      "block truncate text-[12px] font-semibold",
+                      task.done ? "text-ink-muted line-through" : "text-ink",
+                    )}
+                  >
+                    {task.title}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[10.5px] text-ink-soft">
+                    {task.project} · {task.dueLabel}
+                  </span>
+                </span>
+
+                {task.priority === "urgent" && !task.done ? (
+                  <span
+                    title={t("panel.tasks.urgent")}
+                    className="size-1.5 shrink-0 rounded-full bg-[#e0453a]"
+                  />
+                ) : null}
+
+                {task.priority === "high" && !task.done ? (
+                  <span
+                    title={t("panel.tasks.highPriority")}
+                    className="size-1.5 shrink-0 rounded-full bg-[#e0a63c]"
+                  />
+                ) : null}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <PanelFooter
+        href="/tasks"
+        label={t("panel.tasks.viewAll")}
+        shown={visible.length}
+        total={tasks.length}
+      />
+    </Panel>
+  );
+}
