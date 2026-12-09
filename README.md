@@ -34,10 +34,10 @@ corepack pnpm typecheck   # tsc --noEmit
 | Route        | What it is                                                        |
 | ------------ | ----------------------------------------------------------------- |
 | `/dashboard` | Main overview: urgent attention, email, calendar, tasks, insights |
-| `/email`     | Full inbox preview with search, filters and unread toggling       |
-| `/calendar`  | Week strip, today's agenda and scheduling notes                   |
-| `/tasks`     | Grouped task board (today / 48h / later) with completion toggles  |
-| `/reports`   | Time-saved metrics, focus chart and weekly breakdown              |
+| `/email`     | Three-pane mail workspace: folders, unread-first list, reading pane and inline composer |
+| `/calendar`  | Working month, week and day calendar with Aria planning            |
+| `/tasks`     | List + board task workspace: smart lists, projects, checklists, repeats and Aria planning |
+| `/reports`   | Interactive time-saved reports: ranges, focus chart, category breakdown, highlights and Aria suggestions |
 | `/settings`  | Profile, working preferences, connected accounts, quiet hours     |
 | `/login`     | Presentational sign-in (mock submit; Auth.js in Phase 2)          |
 
@@ -72,7 +72,7 @@ src/
   components/
     shell/            # sidebar, mobile nav, brand, headers, notifications, user menu
     dashboard/        # urgent attention, three panels, insights
-    sections/         # email inbox, calendar agenda, task board, settings, login
+    sections/         # email, calendar and task workspaces, settings, login
     ui/               # panel, avatar, badge, icon tile, popover, toast, stat tile
   hooks/              # useFitCount (height-aware list rendering)
   lib/

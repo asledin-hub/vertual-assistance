@@ -1,5 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { interpolate } from "@/i18n/interpolate";
+import { addDays, formatTime, TODAY_ISO } from "@/lib/calendar";
+import { dueShort, priorityWeight } from "@/lib/tasks";
 import type { AttentionMetric, Email, FocusItem, Task } from "@/lib/types";
 import { getEmails } from "./emails";
 import { getEvents } from "./events";
@@ -70,7 +72,13 @@ const derivedLabels: Record<
 export function getMockData(locale: Locale) {
   const currentUser = getUser(locale);
   const emails = getEmails(locale);
-  const events = getEvents(locale);
+  const allEvents = getEvents(locale);
+  const events = allEvents
+    .filter((event) => event.date === TODAY_ISO)
+    .sort(
+      (a, b) =>
+        a.startMinutes - b.startMinutes || a.endMinutes - b.endMinutes,
+    );
   const tasks = getTasks(locale);
   const notifications = getNotifications(locale);
   const insights = getInsights(locale);
@@ -87,15 +95,21 @@ export function getMockData(locale: Locale) {
   const unreadCount = emails.filter((email) => email.unread).length;
 
   const favouriteEvents = events.filter((event) => event.favorite);
-  const nextEvent = events.find((event) => event.next) ?? events[0];
+  const nextEvent = events[0];
+
+  const dueHorizon = addDays(TODAY_ISO, 2);
 
   const dueSoonTasks = tasks
-    .filter((task) => !task.done && task.dueInDays >= 0 && task.dueInDays <= 2)
+    .filter(
+      (task) =>
+        !task.done && task.dueDate !== "" && task.dueDate <= dueHorizon,
+    )
     .sort((a, b) => {
-      if (a.dueInDays !== b.dueInDays) return a.dueInDays - b.dueInDays;
-      return (
-        Number(b.priority === "urgent") - Number(a.priority === "urgent")
-      );
+      if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+      const aTime = a.dueTime ?? 24 * 60;
+      const bTime = b.dueTime ?? 24 * 60;
+      if (aTime !== bTime) return aTime - bTime;
+      return priorityWeight[a.priority] - priorityWeight[b.priority];
     });
 
   const undoneTasks = tasks.filter((task) => !task.done);
@@ -146,8 +160,8 @@ export function getMockData(locale: Locale) {
       kind: "event",
       eyebrow: labels.favouriteEvent,
       title: focusEvent.title,
-      meta: `${focusEvent.start} · ${focusEvent.meta.split(" · ")[0]}`,
-      time: focusEvent.start,
+      meta: `${formatTime(focusEvent.startMinutes, locale)} · ${focusEvent.location}`,
+      time: formatTime(focusEvent.startMinutes, locale),
       tone: "blue",
       href: "/calendar",
     });
@@ -173,7 +187,7 @@ export function getMockData(locale: Locale) {
       eyebrow: labels.dueSoon,
       title: focusTask.title,
       meta: interpolate(labels.tasksDueIn48, { count: dueSoonTasks.length }),
-      time: focusTask.dueLabel,
+      time: dueShort(focusTask, locale),
       tone: "amber",
       href: "/tasks",
     });
@@ -186,7 +200,10 @@ export function getMockData(locale: Locale) {
   function getPanelTasks(): Task[] {
     return [...tasks].sort((a, b) => {
       if (a.done !== b.done) return Number(a.done) - Number(b.done);
-      return a.dueInDays - b.dueInDays;
+      const aDue = a.dueDate || "9999-99-99";
+      const bDue = b.dueDate || "9999-99-99";
+      if (aDue !== bDue) return aDue.localeCompare(bDue);
+      return priorityWeight[a.priority] - priorityWeight[b.priority];
     });
   }
 
@@ -194,6 +211,7 @@ export function getMockData(locale: Locale) {
     currentUser,
     emails,
     events,
+    allEvents,
     tasks,
     notifications,
     insights,

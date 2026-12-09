@@ -90,7 +90,7 @@ export function Popover({
           tabIndex={-1}
           className={cn(
             "absolute z-50 mt-3 w-[min(92vw,360px)] origin-top overflow-hidden rounded-2xl border border-line bg-white shadow-pop outline-none animate-fade-in",
-            align === "right" ? "right-0" : "left-0",
+            align === "right" ? "end-0" : "start-0",
             panelClassName,
           )}
         >

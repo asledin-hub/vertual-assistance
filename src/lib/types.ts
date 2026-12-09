@@ -2,9 +2,30 @@ import type { Tone } from "./tone";
 
 export type EmailTag = "Client" | "Team" | "Finance" | "Personal";
 
+export type EmailFolder =
+  | "inbox"
+  | "sent"
+  | "drafts"
+  | "archive"
+  | "trash"
+  | "snoozed";
+
+export interface EmailAttachment {
+  id: string;
+  name: string;
+  size: string;
+}
+
+export interface EmailThreadMessage {
+  from: string;
+  time: string;
+  body: string[];
+}
+
 export interface Email {
   id: string;
   sender: string;
+  senderEmail: string;
   initials: string;
   subject: string;
   preview: string;
@@ -13,31 +34,74 @@ export interface Email {
   urgent: boolean;
   unread: boolean;
   tone: Tone;
+  folder: EmailFolder;
+  starred: boolean;
+  body: string[];
+  summary: string[];
+  attachments?: EmailAttachment[];
+  thread?: EmailThreadMessage[];
 }
 
 export type EventKind = "meeting" | "focus" | "personal";
 
+export type EventReminder = "none" | "5" | "15" | "30" | "60" | "1440";
+
 export interface CalendarEvent {
   id: string;
   title: string;
-  start: string;
-  end: string;
-  meta: string;
+  /** ISO date in the demo timezone, e.g. "2026-12-09". */
+  date: string;
+  startMinutes: number;
+  endMinutes: number;
   kind: EventKind;
+  location: string;
+  videoLink?: string;
+  attendees: string[];
+  notes: string;
+  reminder: EventReminder;
   favorite: boolean;
-  next: boolean;
+  createdBy?: "aria";
+  /** Set on prep blocks Aria creates for a specific meeting. */
+  prepFor?: string;
 }
 
 export type TaskPriority = "urgent" | "high" | "normal";
 
+export type TaskRepeat = "none" | "daily" | "weekly" | "monthly";
+
+export interface Subtask {
+  id: string;
+  title: string;
+  done: boolean;
+}
+
 export interface Task {
   id: string;
   title: string;
-  project: string;
-  dueLabel: string;
-  dueInDays: number;
+  notes: string;
+  projectId: string;
+  /** ISO date in the demo timezone, e.g. "2026-12-09". Empty string means no date. */
+  dueDate: string;
+  /** Minutes from midnight, or null when the task is due any time that day. */
+  dueTime: number | null;
   priority: TaskPriority;
   done: boolean;
+  important: boolean;
+  subtasks: Subtask[];
+  tags: string[];
+  estimateMinutes: number | null;
+  repeat: TaskRepeat;
+  /** True when Aria put the task on today's short list. */
+  myDay: boolean;
+  createdAt: string;
+  completedAt?: string;
+  createdBy?: "aria";
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  tone: Tone;
 }
 
 export type NotificationKind = "email" | "event" | "task" | "insight";

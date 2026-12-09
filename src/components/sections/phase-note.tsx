@@ -38,13 +38,13 @@ export function PhaseNote({
         </span>
 
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#f0ebff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#7250e8]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#f0ebff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7250e8]">
             {t("common.phase2")}
           </span>
           <h2 className="mt-1.5 font-display text-[14px] font-bold tracking-tight text-ink">
             {title}
           </h2>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-soft">{body}</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{body}</p>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ export function PhaseNote({
           {items.map((item) => (
             <li
               key={item}
-              className="flex items-start gap-2 text-[11.5px] font-medium text-ink-soft"
+              className="flex items-start gap-2 text-[12.5px] font-medium text-ink-soft"
             >
               <ArrowUpRight className="mt-0.5 size-3 shrink-0 text-primary" />
               {item}

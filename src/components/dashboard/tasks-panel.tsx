@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { Check, ListChecks } from "lucide-react";
 import type { Task } from "@/lib/types";
+import { addDays, TODAY_ISO } from "@/lib/calendar";
+import { dueShort } from "@/lib/tasks";
+import { getProjects } from "@/lib/mock/tasks";
 import { cn } from "@/lib/utils";
 import { useFitCount } from "@/hooks/use-fit-count";
 import { Panel } from "@/components/ui/panel";
@@ -23,13 +26,19 @@ export function TasksPanel({
   const [tasks, setTasks] = useState<Task[]>(items);
   const { ref, fit } = useFitCount(tasks.length, ROW_HEIGHT);
   const { toast } = useToast();
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+
+  const projectNames = new Map(
+    getProjects(locale).map((project) => [project.id, project.name]),
+  );
+  const dueHorizon = addDays(TODAY_ISO, 2);
 
   const visible = tasks.slice(0, fit);
   const doneCount = tasks.filter((task) => task.done).length;
   const openCount = tasks.length - doneCount;
   const dueSoon = tasks.filter(
-    (task) => !task.done && task.dueInDays >= 0 && task.dueInDays <= 2,
+    (task) =>
+      !task.done && task.dueDate !== "" && task.dueDate <= dueHorizon,
   ).length;
   const progress = Math.round((doneCount / tasks.length) * 100);
 
@@ -124,7 +133,8 @@ export function TasksPanel({
                     {task.title}
                   </span>
                   <span className="mt-0.5 block truncate text-[10.5px] text-ink-soft">
-                    {task.project} · {task.dueLabel}
+                    {projectNames.get(task.projectId) ?? ""}
+                    {task.dueDate ? ` · ${dueShort(task, locale)}` : ""}
                   </span>
                 </span>
 

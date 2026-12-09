@@ -4,6 +4,7 @@ import { CalendarDays, Star } from "lucide-react";
 import type { CalendarEvent, EventKind } from "@/lib/types";
 import type { Tone } from "@/lib/tone";
 import { cn } from "@/lib/utils";
+import { formatTime, TODAY_ISO } from "@/lib/calendar";
 import { toneStyles } from "@/lib/tone";
 import { useFitCount } from "@/hooks/use-fit-count";
 import { Panel } from "@/components/ui/panel";
@@ -29,10 +30,14 @@ export function SchedulePanel({
 }) {
   const { ref, fit } = useFitCount(items.length, ROW_HEIGHT);
   const { toast } = useToast();
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
 
   const prepCount = items.filter((event) => event.favorite).length;
   const visible = items.slice(0, fit);
+  const nextId =
+    items.find(
+      (event) => event.date === TODAY_ISO && event.startMinutes >= 9 * 60,
+    )?.id ?? items[0]?.id;
 
   return (
     <Panel
@@ -63,21 +68,21 @@ export function SchedulePanel({
                 onClick={() =>
                   toast({
                     title: event.title,
-                    description: `${event.start} – ${event.end} · ${event.meta}`,
+                    description: `${formatTime(event.startMinutes, locale)} – ${formatTime(event.endMinutes, locale)} · ${event.location}`,
                     tone: event.favorite ? "violet" : "blue",
                   })
                 }
                 className={cn(
                   "group flex h-[58px] w-full items-center gap-2 rounded-xl px-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
-                  event.next ? "bg-[#f4f6ff]" : "hover:bg-[#f6f7ff]",
+                  event.id === nextId ? "bg-[#f4f6ff]" : "hover:bg-[#f6f7ff]",
                 )}
               >
                 <span className="w-[46px] shrink-0 text-end">
                   <span className="block text-[10.5px] font-bold text-ink">
-                    {event.start}
+                    {formatTime(event.startMinutes, locale)}
                   </span>
                   <span className="block text-[9.5px] font-medium text-ink-muted">
-                    {event.end}
+                    {formatTime(event.endMinutes, locale)}
                   </span>
                 </span>
 
@@ -104,11 +109,11 @@ export function SchedulePanel({
                     ) : null}
                   </span>
                   <span className="mt-0.5 block truncate text-[10.5px] text-ink-soft">
-                    {event.meta}
+                    {event.location}
                   </span>
                 </span>
 
-                {event.next ? (
+                {event.id === nextId ? (
                   <span className="shrink-0 rounded-full bg-[#edf1ff] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#3d5ff0]">
                     {t("panel.calendar.next")}
                   </span>

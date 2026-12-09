@@ -52,25 +52,25 @@ export default async function SettingsPage({ params }: LocaleParams) {
               </h2>
             </div>
 
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-soft">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-soft">
               {dict["settings.quiet.body"]}
             </p>
 
             <div className="mt-3 flex items-center gap-2">
               <span className="flex-1 rounded-xl border border-line bg-[#f8f9ff] px-3 py-2">
-                <span className="block text-[9.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
                   {dict["settings.quiet.from"]}
                 </span>
-                <span className="text-[13px] font-bold text-ink">
+                <span className="text-[14px] font-bold text-ink">
                   {dict["settings.quiet.fromValue"]}
                 </span>
               </span>
               <span className="h-px w-3 bg-line" />
               <span className="flex-1 rounded-xl border border-line bg-[#f8f9ff] px-3 py-2">
-                <span className="block text-[9.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
                   {dict["settings.quiet.until"]}
                 </span>
-                <span className="text-[13px] font-bold text-ink">
+                <span className="text-[14px] font-bold text-ink">
                   {dict["settings.quiet.untilValue"]}
                 </span>
               </span>
@@ -85,7 +85,7 @@ export default async function SettingsPage({ params }: LocaleParams) {
               </h2>
             </div>
 
-            <dl className="mt-3 space-y-2 text-[11.5px]">
+            <dl className="mt-3 space-y-2 text-[12.5px]">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-ink-muted">{dict["settings.workspace.plan"]}</dt>
                 <dd className="font-semibold text-ink">
@@ -110,7 +110,7 @@ export default async function SettingsPage({ params }: LocaleParams) {
               </div>
             </dl>
 
-            <p className="mt-3 flex items-start gap-1.5 border-t border-line pt-3 text-[10px] leading-relaxed text-ink-muted">
+            <p className="mt-3 flex items-start gap-1.5 border-t border-line pt-3 text-[12.5px] leading-relaxed text-ink-muted">
               <ShieldCheck className="mt-0.5 size-3 shrink-0 text-[#2fa873]" />
               {dict["settings.workspace.privacy"]}
             </p>
