@@ -77,12 +77,8 @@ export function AuthProvider({ children, locale }: { children: ReactNode; locale
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const activePath = stripLocale(pathname ?? "", locale);
 
-  if (loading) {
-    return null;
-  }
-
   return (
-    <AuthContext.Provider value={{ session, loading: false, login: doLogin, logout: doLogout }}>
+    <AuthContext.Provider value={{ session, loading, login: doLogin, logout: doLogout }}>
       {children}
     </AuthContext.Provider>
   );

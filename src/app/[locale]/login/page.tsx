@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { readMockSession } from "@/lib/auth-session";
 import {
   ArrowLeft,
   CalendarDays,
@@ -13,6 +15,7 @@ import { Brand } from "@/components/shell/brand";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { LoginForm } from "@/components/sections/login-form";
+import { AuthProvider } from "@/components/shell/auth-context";
 
 export async function generateMetadata({
   params,
@@ -31,13 +34,20 @@ const tagKeys = ["login.tagMail", "login.tagCalendar", "login.tagTasks"] as cons
 
 export default async function LoginPage({ params }: LocaleParams) {
   const { locale } = await params;
-  const dict = getDictionary(resolveLocale(locale));
+  const resolvedLocale = resolveLocale(locale);
+  const dict = getDictionary(resolvedLocale);
+  const session = readMockSession();
+
+  if (session) {
+    redirect(`/${resolvedLocale}/dashboard`);
+  }
 
   return (
-    <div
-      id="main-content"
-      className="app-surface relative flex min-h-dvh flex-col overflow-hidden px-3 py-4 sm:px-6 sm:py-6"
-    >
+    <AuthProvider locale={resolvedLocale}>
+      <div
+        id="main-content"
+        className="app-surface relative flex min-h-dvh flex-col overflow-hidden px-3 py-4 sm:px-6 sm:py-6"
+      >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 top-1/3 size-72 rounded-full bg-[#bac0f3]/30 blur-3xl"
@@ -173,6 +183,7 @@ export default async function LoginPage({ params }: LocaleParams) {
         <span className="size-0.5 rounded-full bg-ink-muted" />
         <span>{dict["login.mockData"]}</span>
       </footer>
-    </div>
+      </div>
+    </AuthProvider>
   );
 }
