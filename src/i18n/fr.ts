@@ -3,6 +3,8 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   "common.skipToContent": "Aller au contenu",
   "common.note": "Note",
+  "common.roleAdmin": "Admin",
+  "common.roleMember": "Membre",
   "common.dismiss": "Fermer la notification",
 
   "brand.tagline": "Votre journée, gérée en douceur.",
@@ -662,6 +664,11 @@ export const fr: Dictionary = {
   "settings.workspace.dataModeValue": "Données d'exemple",
   "settings.workspace.lastSync": "Dernière synchro",
   "settings.workspace.lastSyncValue": "Aujourd'hui, 8h30",
+  "settings.workspace.company": "Entreprise",
+  "settings.workspace.accessRole": "Rôle d'accès",
+  "settings.team.title": "Équipe",
+  "settings.team.body": "Les personnes qui peuvent accéder à cet espace de travail.",
+  "settings.team.you": "Vous",
   "settings.workspace.privacy":
     "Cet espace de travail utilise des données d'exemple pour l'évaluation. Rien n'est connecté à un backend en direct.",
   "settings.form.editProfile": "Modifier le profil",

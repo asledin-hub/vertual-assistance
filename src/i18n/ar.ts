@@ -3,6 +3,8 @@ import type { Dictionary } from "./en";
 export const ar: Dictionary = {
   "common.skipToContent": "تخطَّ إلى المحتوى",
   "common.note": "??????",
+  "common.roleAdmin": "مسؤول",
+  "common.roleMember": "عضو",
   "common.dismiss": "إغلاق التنبيه",
 
   "brand.tagline": "يومك، في هدوء تام.",
@@ -650,6 +652,11 @@ export const ar: Dictionary = {
   "settings.workspace.dataModeValue": "بيانات تجريبية",
   "settings.workspace.lastSync": "آخر مزامنة",
   "settings.workspace.lastSyncValue": "اليوم، 8:30 ص",
+  "settings.workspace.company": "الشركة",
+  "settings.workspace.accessRole": "صلاحية الوصول",
+  "settings.team.title": "الفريق",
+  "settings.team.body": "الأشخاص الذين يمكنهم الوصول إلى مساحة العمل هذه.",
+  "settings.team.you": "أنت",
   "settings.workspace.privacy":
     "تستخدم مساحة العمل هذه بيانات تجريبية للتقييم. لا يوجد اتصال بواجهة خلفية حية.",
   "settings.form.editProfile": "تعديل الملف الشخصي",

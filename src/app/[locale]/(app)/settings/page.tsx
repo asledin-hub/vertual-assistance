@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock3, Lock, Palette, ShieldCheck } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { resolveLocale, type LocaleParams } from "@/i18n/server";
+import { getCompany, getUser } from "@/lib/mock/user";
 import { PageHeader } from "@/components/shell/page-header";
 import { SectionShell } from "@/components/shell/section-shell";
 import { HeaderActions } from "@/components/shell/header-actions";
@@ -21,8 +22,15 @@ export async function generateMetadata({
 }
 
 export default async function SettingsPage({ params }: LocaleParams) {
-  const { locale } = await params;
-  const dict = getDictionary(resolveLocale(locale));
+  const { locale: localeParam } = await params;
+  const locale = resolveLocale(localeParam);
+  const dict = getDictionary(locale);
+  const company = getCompany();
+  const currentUser = getUser(locale);
+  const accessRoleLabel =
+    currentUser.accountRole === "admin"
+      ? dict["common.roleAdmin"]
+      : dict["common.roleMember"];
 
   return (
     <SectionShell>
@@ -89,6 +97,18 @@ export default async function SettingsPage({ params }: LocaleParams) {
             </div>
 
             <dl className="mt-3 space-y-2 text-[12.5px]">
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-ink-muted">{dict["settings.workspace.company"]}</dt>
+                <dd className="font-semibold text-ink">{company.name}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-ink-muted">
+                  {dict["settings.workspace.accessRole"]}
+                </dt>
+                <dd className="rounded-full bg-[#edf1ff] px-2 py-0.5 font-bold text-[#3d5ff0]">
+                  {accessRoleLabel}
+                </dd>
+              </div>
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-ink-muted">{dict["settings.workspace.plan"]}</dt>
                 <dd className="font-semibold text-ink">

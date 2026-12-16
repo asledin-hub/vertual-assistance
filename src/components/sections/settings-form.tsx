@@ -10,8 +10,9 @@ import {
   Pencil,
   ShieldCheck,
   Sparkles,
+  Users,
 } from "lucide-react";
-import { getUser } from "@/lib/mock/user";
+import { getCompany, getUser, getUsers } from "@/lib/mock/user";
 import type { Dictionary } from "@/i18n/en";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
@@ -138,6 +139,8 @@ export function SettingsForm() {
   const [profileDraft, setProfileDraft] = useState<ProfileDraft>(profile);
   const [profileErrors, setProfileErrors] = useState<ProfileErrors>({});
   const [editingProfile, setEditingProfile] = useState(false);
+  const company = getCompany();
+  const teamMembers = getUsers(locale);
 
   function openProfileEditor() {
     setProfileDraft(profile);
@@ -363,10 +366,19 @@ export function SettingsForm() {
                 <p className="break-words text-[12.5px] font-medium text-ink-muted">
                   {profile.email}
                 </p>
-                <span className="mt-1 inline-flex max-w-full items-center gap-1 rounded-full bg-[#e8f9f1] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#2fa873]">
-                  <ShieldCheck className="size-2.5 shrink-0" />
-                  <span className="truncate">{profile.role}</span>
-                </span>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-[#e8f9f1] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#2fa873]">
+                    <ShieldCheck className="size-2.5 shrink-0" />
+                    <span className="truncate">{profile.role}</span>
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-[#edf1ff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3d5ff0]">
+                    {t(
+                      getUser(locale).accountRole === "admin"
+                        ? "common.roleAdmin"
+                        : "common.roleMember",
+                    )}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -514,6 +526,74 @@ export function SettingsForm() {
               )}
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Users className="size-4 text-primary" />
+            <div>
+              <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
+                {t("settings.team.title")}
+              </h2>
+              <p className="text-[12.5px] text-ink-muted">
+                {t("settings.team.body")}
+              </p>
+            </div>
+          </div>
+          <span className="hidden rounded-full bg-[#edf1ff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3d5ff0] sm:inline">
+            {company.name}
+          </span>
+        </div>
+
+        <ul className="mt-3 space-y-2">
+          {teamMembers.map((member) => {
+            const isCurrentUser = member.id === getUser(locale).id;
+            const roleLabel =
+              member.accountRole === "admin"
+                ? t("common.roleAdmin")
+                : t("common.roleMember");
+
+            return (
+              <li
+                key={member.id}
+                className="flex items-center gap-3 rounded-2xl border border-line/80 bg-[#fbfbff] p-3"
+              >
+                <Avatar
+                  initials={member.initials}
+                  tone="blue"
+                  size="sm"
+                  ring={isCurrentUser}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <p className="truncate text-[13px] font-semibold text-ink">
+                      {member.name}
+                    </p>
+                    {isCurrentUser ? (
+                      <span className="rounded-full bg-[#f4f5fb] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-ink-muted">
+                        {t("settings.team.you")}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="truncate text-[12px] text-ink-muted">
+                    {member.email}
+                  </p>
+                </div>
+                <span
+                  className={cn(
+                    "inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold",
+                    member.accountRole === "admin"
+                      ? "bg-[#edf1ff] text-[#3d5ff0]"
+                      : "bg-[#f4f5fb] text-ink-soft",
+                  )}
+                >
+                  {roleLabel}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

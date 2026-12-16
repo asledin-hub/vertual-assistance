@@ -1,6 +1,8 @@
 export const en = {
   "common.skipToContent": "Skip to content",
   "common.note": "Note",
+  "common.roleAdmin": "Admin",
+  "common.roleMember": "Member",
   "common.dismiss": "Dismiss notification",
 
   "brand.tagline": "Your day, quietly handled.",
@@ -654,6 +656,11 @@ export const en = {
   "settings.workspace.dataModeValue": "Sample data",
   "settings.workspace.lastSync": "Last sync",
   "settings.workspace.lastSyncValue": "Today, 8:30 AM",
+  "settings.workspace.company": "Company",
+  "settings.workspace.accessRole": "Access role",
+  "settings.team.title": "Team",
+  "settings.team.body": "People who can access this workspace.",
+  "settings.team.you": "You",
   "settings.workspace.privacy":
     "This workspace uses sample data for evaluation. Nothing is connected to a live backend.",
   "settings.form.editProfile": "Edit profile",
