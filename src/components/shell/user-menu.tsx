@@ -7,8 +7,9 @@ import {
   SlidersHorizontal,
   UserRound,
 } from "lucide-react";
-import { getUser } from "@/lib/mock/user";
+import { getCompany, getUser } from "@/lib/mock/user";
 import { useI18n } from "@/i18n/provider";
+import { useSession } from "@/components/shell/auth-context";
 import { Avatar } from "@/components/ui/avatar";
 import { Popover } from "@/components/ui/popover";
 import { LocalizedLink } from "@/components/i18n/localized-link";
@@ -18,7 +19,13 @@ const menuItemClassName =
 
 export function UserMenu() {
   const { locale, t } = useI18n();
+  const { logout } = useSession();
   const currentUser = getUser(locale);
+  const company = getCompany();
+  const roleLabel =
+    currentUser.accountRole === "admin"
+      ? t("common.roleAdmin")
+      : t("common.roleMember");
 
   return (
     <Popover
@@ -50,14 +57,22 @@ export function UserMenu() {
           <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
             <Avatar initials={currentUser.initials} tone="blue" size="lg" />
             <div className="min-w-0">
-              <p className="truncate text-[14px] font-semibold text-ink">
-                {currentUser.name}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="truncate text-[14px] font-semibold text-ink">
+                  {currentUser.name}
+                </p>
+                <span className="inline-flex shrink-0 rounded-full bg-[#edf1ff] px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#3d5ff0]">
+                  {roleLabel}
+                </span>
+              </div>
               <p className="truncate text-[11.5px] text-ink-muted">
                 {currentUser.email}
               </p>
               <p className="mt-0.5 truncate text-[10.5px] font-semibold text-primary">
                 {currentUser.role}
+              </p>
+              <p className="mt-0.5 truncate text-[10.5px] text-ink-muted">
+                {company.name}
               </p>
             </div>
           </div>
@@ -92,14 +107,17 @@ export function UserMenu() {
           </div>
 
           <div className="border-t border-line p-1.5">
-            <LocalizedLink
-              href="/login"
-              onClick={close}
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                logout();
+              }}
               className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-[#e0453a] transition-colors hover:bg-[#feeceb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0453a]/30"
             >
               <LogOut className="size-3.5 shrink-0" />
               {t("userMenu.signOut")}
-            </LocalizedLink>
+            </button>
           </div>
         </div>
       )}

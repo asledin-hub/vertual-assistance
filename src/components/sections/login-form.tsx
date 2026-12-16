@@ -5,11 +5,14 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-react";
 import { useI18n } from "@/i18n/provider";
 import { useToast } from "@/components/ui/toast";
+import { useSession } from "@/components/shell/auth-context";
+import { getCompany, getUser } from "@/lib/mock/user";
 
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { locale, t } = useI18n();
+  const { login } = useSession();
   const [email, setEmail] = useState("alex@northwind.studio");
   const [password, setPassword] = useState("aria-demo");
   const [showPassword, setShowPassword] = useState(false);
@@ -26,7 +29,12 @@ export function LoginForm() {
       tone: "mint",
     });
 
-    window.setTimeout(() => router.push(`/${locale}/dashboard`), 650);
+    const user = getUser(locale);
+    const company = getCompany();
+
+    window.setTimeout(() => {
+      login(user, company);
+    }, 650);
   }
 
   function handleForgotPassword() {
