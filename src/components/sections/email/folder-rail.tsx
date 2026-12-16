@@ -33,7 +33,7 @@ export function FolderRail({
         type="button"
         onClick={onCompose}
         aria-label={t("email.workspace.compose")}
-        className="flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-2 text-[12px] font-bold text-white shadow-[0_14px_28px_-18px_rgba(61,95,240,0.9)] transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbfbff] xl:justify-start xl:px-3"
+        className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-2 text-[12px] font-bold text-white shadow-[0_14px_28px_-18px_rgba(61,95,240,0.9)] transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbfbff] xl:justify-start xl:px-3"
       >
         <PenLine className="size-4 shrink-0" />
         <span className="hidden xl:inline">{t("email.workspace.compose")}</span>
@@ -58,7 +58,7 @@ export function FolderRail({
               aria-label={label}
               aria-pressed={isActive}
               className={cn(
-                "flex h-9 items-center justify-center gap-2.5 rounded-xl px-2 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 xl:justify-start xl:px-2.5",
+                "flex h-9 w-full items-center justify-center gap-2.5 rounded-xl px-2 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 xl:justify-start xl:px-2.5",
                 isActive
                   ? "bg-[#edf1ff] text-primary"
                   : "text-ink-soft hover:bg-[#f4f5fb] hover:text-ink",

@@ -583,6 +583,7 @@ export const en = {
   "reports.range.month": "Last 30 days",
   "reports.toolbar.range": "Range",
   "reports.toolbar.filters": "{count} active",
+  "reports.toolbar.print": "Print",
   "reports.toolbar.reset": "Reset",
   "reports.kpi.savedDelta": "{delta} vs last period",
   "reports.kpi.needVoice": "{count} needed your voice",

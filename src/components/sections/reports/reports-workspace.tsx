@@ -109,13 +109,24 @@ export function ReportsWorkspace() {
     .replace("{range}", rangeLabel);
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-4">
+    <div className="flex flex-col gap-3 sm:gap-4 print:gap-2">
+      <div className="hidden items-start justify-between gap-3 border-b border-line pb-2 print:flex">
+        <div>
+          <p className="font-display text-[16px] font-bold text-ink">{t("reports.title")}</p>
+          <p className="mt-0.5 text-[10.5px] text-ink-muted">
+            {rangeLabel} · {dates.start} – {dates.end}
+          </p>
+        </div>
+        <p className="text-[10px] font-medium text-ink-muted">Aria</p>
+      </div>
+
       <ReportsToolbar
         range={range}
         onRange={changeRange}
-        rangeLabel={`${dates.start} → ${dates.end}`}
+        rangeLabel={`${dates.start} ? ${dates.end}`}
         filterCount={filterCount}
         onReset={resetFilters}
+        onPrint={() => window.print()}
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">

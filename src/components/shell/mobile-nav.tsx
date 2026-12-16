@@ -37,7 +37,7 @@ export function MobileNav({
 
   return (
     <>
-      <div className="flex items-center justify-between gap-3 lg:hidden">
+      <div className="flex items-center justify-between gap-3 lg:hidden print:hidden">
         <Brand variant="dark" />
 
         <button

@@ -188,3 +188,9 @@
   letter-spacing: normal;
 }
 
+
+@media print {
+  body { background: #fff !important; }
+  .app-surface { background: #fff !important; }
+  .panel, .insight-card { box-shadow: none !important; break-inside: avoid; }
+}

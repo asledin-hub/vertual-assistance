@@ -36,7 +36,7 @@ export default async function DashboardPage({
       <DashboardHeader />
 
       <div className="scroll-thin flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-1 sm:gap-4 xl:overflow-hidden">
-        <div className="shrink-0 mb-5">
+        <div className="mb-5 w-full max-w-4xl shrink-0 xl:max-w-5xl">
           <UrgentAttention metrics={data.attentionMetrics} />
         </div>
 

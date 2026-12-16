@@ -583,6 +583,7 @@ export const ar: Dictionary = {
   "reports.range.month": "آخر 30 يومًا",
   "reports.toolbar.range": "الفترة",
   "reports.toolbar.filters": "{count} نشط",
+  "reports.toolbar.print": "طباعة",
   "reports.toolbar.reset": "إعادة ضبط",
   "reports.kpi.savedDelta": "{delta} عن الفترة السابقة",
   "reports.kpi.needVoice": "{count} احتاجت صوتك",

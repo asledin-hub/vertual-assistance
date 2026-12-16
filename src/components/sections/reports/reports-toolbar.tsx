@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
+import { Printer, RotateCcw } from "lucide-react";
 import type { ReportRange } from "@/lib/reports";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
@@ -12,17 +12,19 @@ export function ReportsToolbar({
   rangeLabel,
   filterCount,
   onReset,
+  onPrint,
 }: {
   range: ReportRange;
   onRange: (range: ReportRange) => void;
   rangeLabel: string;
   filterCount: number;
   onReset: () => void;
+  onPrint: () => void;
 }) {
   const { t } = useI18n();
 
   return (
-    <div className="panel flex shrink-0 flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4">
+    <div className="panel flex shrink-0 flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4 print:hidden">
       <span className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-ink-muted">
         {t("reports.toolbar.range")}
       </span>
@@ -67,6 +69,15 @@ export function ReportsToolbar({
             )}
           </span>
         ) : null}
+
+        <button
+          type="button"
+          onClick={onPrint}
+          className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 text-[11px] font-bold text-ink-soft transition-colors hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
+        >
+          <Printer className="size-3.5" />
+          {t("reports.toolbar.print")}
+        </button>
 
         <button
           type="button"

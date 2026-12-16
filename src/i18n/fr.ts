@@ -593,6 +593,7 @@ export const fr: Dictionary = {
   "reports.range.month": "30 derniers jours",
   "reports.toolbar.range": "Période",
   "reports.toolbar.filters": "{count} actifs",
+  "reports.toolbar.print": "Imprimer",
   "reports.toolbar.reset": "Réinitialiser",
   "reports.kpi.savedDelta": "{delta} vs période précédente",
   "reports.kpi.needVoice": "{count} ont eu besoin de vous",

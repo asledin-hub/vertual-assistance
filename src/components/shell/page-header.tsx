@@ -30,7 +30,7 @@ export function PageHeader({
       </div>
 
       {actions ? (
-        <div className="flex items-center justify-end gap-2 sm:shrink-0">
+        <div className="flex items-center justify-end gap-2 sm:shrink-0 print:hidden">
           {actions}
         </div>
       ) : null}

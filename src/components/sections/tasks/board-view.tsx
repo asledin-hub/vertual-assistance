@@ -45,15 +45,15 @@ export function BoardView({
   );
 
   return (
-    <div className="scroll-thin h-full overflow-x-auto overflow-y-auto p-2.5">
-      <div className="flex h-full min-h-0 gap-2">
+    <div className="scroll-thin h-full min-h-0 overflow-auto p-2.5 sm:p-3">
+      <div className="flex min-h-full w-max min-w-full items-start gap-2.5">
         {columns.map((column) => {
           const items = tasks.filter((task) => columnFor(task) === column.id);
 
           return (
             <section
               key={column.id}
-              className="flex min-h-[160px] w-[228px] shrink-0 flex-col rounded-2xl border border-line bg-[#fbfbff] p-2"
+              className="flex min-h-[160px] w-[244px] shrink-0 flex-col self-stretch rounded-2xl border border-line bg-[#fbfbff] p-2"
             >
               <div className="flex items-center gap-1.5 px-1 pb-2">
                 <span
