@@ -77,7 +77,10 @@ export default async function SettingsPage({ params }: LocaleParams) {
             </div>
           </section>
 
-          <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+          <section
+            id="workspace"
+            className="scroll-mt-24 rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5"
+          >
             <div className="flex items-center gap-2">
               <Palette className="size-4 text-[#7250e8]" />
               <h2 className="font-display text-[13.5px] font-bold text-ink">

@@ -149,9 +149,23 @@ export interface WeekFocusPoint {
   minutes: number;
 }
 
+export type AccountRole = "admin" | "member";
+
+export interface Company {
+  id: string;
+  name: string;
+  /** Single-company SaaS for now; keep explicit for DB migration. */
+  slug: string;
+}
+
 export interface UserProfile {
+  id: string;
+  companyId: string;
+  /** SaaS access role within the company. */
+  accountRole: AccountRole;
   name: string;
   firstName: string;
+  /** Display title shown in the UI (job title), not access control. */
   role: string;
   email: string;
   initials: string;

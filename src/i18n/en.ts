@@ -1,6 +1,6 @@
 export const en = {
   "common.skipToContent": "Skip to content",
-  "common.phase2": "Phase 2",
+  "common.note": "Note",
   "common.dismiss": "Dismiss notification",
 
   "brand.tagline": "Your day, quietly handled.",
@@ -33,17 +33,10 @@ export const en = {
   "userMenu.label": "Profile menu",
   "userMenu.open": "Open profile menu",
   "userMenu.assistantPro": "Assistant pro",
-  "userMenu.profileTitle": "Profile",
-  "userMenu.profileBody": "Workspace profile editing arrives with the settings page.",
-  "userMenu.profileWorkspace": "Profile & workspace",
-  "userMenu.preferencesTitle": "Preferences",
-  "userMenu.preferencesBody":
-    "Notification, tone and calendar preferences land in phase 2.",
+  "userMenu.profile": "Profile",
+  "userMenu.workspace": "Workspace",
   "userMenu.preferences": "Preferences",
-  "userMenu.demoTitle": "Demo workspace",
-  "userMenu.demoBody": "Auth.js sign-in and sign-out arrive in phase 2.",
   "userMenu.signOut": "Sign out",
-  "userMenu.phasePreview": "Phase 1 preview · mock data",
 
   "notifications.label": "Notifications",
   "notifications.unreadAria": "Notifications, {count} unread",
@@ -618,13 +611,13 @@ export const en = {
   "reports.aria.toastTitle": "Suggestion applied",
   "reports.aria.toastBody":
     "Aria shaped the next move. Review it in your weekly plan.",
-  "reports.phase.title": "Reports with a pulse",
+  "reports.phase.title": "Reports snapshot",
   "reports.phase.body":
-    "Phase 2 connects live data so every number is real, exports cleanly, and can be scheduled to land in your inbox.",
+    "This view summarizes your week using sample workspace data so you can review the layout and insights before connecting live sources.",
   "reports.phase.items": [
-    "Live time-saved attribution",
-    "Weekly PDF and CSV exports",
-    "Team rollups and shared goals",
+    "Time-saved highlights",
+    "Weekly summary view",
+    "Clear category breakdown",
   ],
   "reports.breakdown.email": "Email triage",
   "reports.breakdown.calendar": "Calendar & prep",
@@ -639,13 +632,13 @@ export const en = {
   "settings.title": "Settings",
   "settings.description":
     "Small controls, big difference. Decide what Aria handles, when it speaks up, and what it leaves to you.",
-  "settings.phase.title": "Accounts & security",
+  "settings.phase.title": "Access & security",
   "settings.phase.body":
-    "Auth.js lands in Phase 2 with Google sign-in, session management and per-workspace permissions for your team.",
+    "Manage how your team signs in and what this workspace can access. This demo uses sample accounts and local session data.",
   "settings.phase.items": [
-    "Google & email magic-link sign-in",
-    "Scoped access for collaborators",
-    "Audit log of every assistant action",
+    "Google sign-in (demo)",
+    "Workspace member access",
+    "Activity review for key actions",
   ],
   "settings.quiet.title": "Quiet hours",
   "settings.quiet.body":
@@ -658,11 +651,11 @@ export const en = {
   "settings.workspace.plan": "Plan",
   "settings.workspace.planValue": "Assistant Pro",
   "settings.workspace.dataMode": "Data mode",
-  "settings.workspace.dataModeValue": "Mock · Phase 1",
+  "settings.workspace.dataModeValue": "Sample data",
   "settings.workspace.lastSync": "Last sync",
   "settings.workspace.lastSyncValue": "Today, 8:30 AM",
   "settings.workspace.privacy":
-    "Nothing leaves this demo workspace. All data is local mock content.",
+    "This workspace uses sample data for evaluation. Nothing is connected to a live backend.",
   "settings.form.editProfile": "Edit profile",
   "settings.form.profileTitle": "Profile editing",
   "settings.form.profileBody":
@@ -681,14 +674,14 @@ export const en = {
     "Your profile details were updated for this session.",
   "settings.form.howTitle": "How Aria works for you",
   "settings.form.howSubtitle":
-    "Preferences apply from the next sync · changes are mocked in Phase 1",
+    "Choose how Aria supports your day. Changes are saved for this demo workspace.",
   "settings.form.active": "{count} active",
   "settings.form.accounts": "Connected accounts",
   "settings.form.connected": "Connected",
   "settings.form.connect": "Connect",
-  "settings.form.connectTitle": "Connect Slack",
+  "settings.form.connectTitle": "Slack connected",
   "settings.form.connectBody":
-    "OAuth connections are enabled in Phase 2, alongside Auth.js.",
+    "Slack was connected to this workspace for demo notifications.",
   "settings.form.prefs.briefTitle": "Morning brief at 8:30 AM",
   "settings.form.prefs.briefBody":
     "A single digest of mail, events and tasks before your first meeting.",
@@ -703,7 +696,7 @@ export const en = {
     "Decline or reschedule invites that land inside deep-work time.",
   "settings.form.toggleOn": "{title} on",
   "settings.form.toggleOff": "{title} off",
-  "settings.form.saved": "Saved. Aria will follow this from the next sync.",
+  "settings.form.saved": "Saved for this workspace.",
   "settings.form.paused": "Paused. You can switch it back on any time.",
   "settings.account.gmail": "Gmail",
   "settings.account.calendarName": "Google Calendar",
@@ -735,26 +728,23 @@ export const en = {
   "login.signInSubtitle": "Pick up exactly where your assistant left off.",
   "login.demoCredentials": "Demo credentials are pre-filled",
   "login.previewNote":
-    "This is the Phase 1 UI preview. Every screen uses mock data, so feel free to click around — nothing is sent anywhere.",
+    "Sample data for evaluation. Explore the workspace freely ? actions stay inside this demo.",
   "login.copyright": "© 2026 Aria",
   "login.calmByDesign": "Calm by design",
-  "login.mockData": "Mock data · Phase 1",
+  "login.mockData": "Sample data",
   "login.form.workEmail": "Work email",
   "login.form.emailPlaceholder": "you@company.com",
   "login.form.password": "Password",
   "login.form.forgot": "Forgot password?",
-  "login.form.forgotTitle": "Password reset",
+  "login.form.forgotTitle": "Reset link sent",
   "login.form.forgotBody":
-    "Magic links and password resets arrive with Auth.js in Phase 2.",
+    "If an account exists for this email, you'll receive a password reset link shortly.",
   "login.form.showPassword": "Show password",
   "login.form.hidePassword": "Hide password",
   "login.form.opening": "Opening your workspace…",
   "login.form.signIn": "Sign in to Aria",
-  "login.form.phaseNote":
-    "Phase 1 preview · sign-in is mocked. Auth.js and real accounts arrive in Phase 2.",
   "login.form.welcomeTitle": "Welcome back, Alex",
-  "login.form.welcomeBody":
-    "Sign-in is mocked in Phase 1. Auth.js takes over in Phase 2.",
+  "login.form.welcomeBody": "Taking you to your dashboard.",
 
   "notFound.eyebrow": "404 · Off the map",
   "notFound.title": "This page isn't on today's plan.",

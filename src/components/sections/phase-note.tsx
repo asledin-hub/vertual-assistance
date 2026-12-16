@@ -39,7 +39,7 @@ export function PhaseNote({
 
         <div className="min-w-0">
           <span className="inline-flex items-center gap-1 rounded-full bg-[#f0ebff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7250e8]">
-            {t("common.phase2")}
+            {t("common.note")}
           </span>
           <h2 className="mt-1.5 font-display text-[14px] font-bold tracking-tight text-ink">
             {title}

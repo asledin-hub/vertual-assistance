@@ -29,6 +29,14 @@ export function LoginForm() {
     window.setTimeout(() => router.push(`/${locale}/dashboard`), 650);
   }
 
+  function handleForgotPassword() {
+    toast({
+      title: t("login.form.forgotTitle"),
+      description: t("login.form.forgotBody"),
+      tone: "blue",
+    });
+  }
+
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5">
       <div>
@@ -64,13 +72,7 @@ export function LoginForm() {
           </label>
           <button
             type="button"
-            onClick={() =>
-              toast({
-                title: t("login.form.forgotTitle"),
-                description: t("login.form.forgotBody"),
-                tone: "blue",
-              })
-            }
+            onClick={handleForgotPassword}
             className="text-[11px] font-semibold text-primary transition-colors hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           >
             {t("login.form.forgot")}
@@ -127,9 +129,6 @@ export function LoginForm() {
         )}
       </button>
 
-      <p className="pt-1 text-center text-[10.5px] leading-relaxed text-ink-muted">
-        {t("login.form.phaseNote")}
-      </p>
     </form>
   );
 }

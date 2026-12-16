@@ -97,7 +97,7 @@ type Account = {
   connected: boolean;
 };
 
-const accounts: Account[] = [
+const seedAccounts: Account[] = [
   {
     id: "gmail",
     nameKey: "settings.account.gmail",
@@ -131,6 +131,7 @@ export function SettingsForm() {
   const { locale, t } = useI18n();
   const { toast } = useToast();
   const [preferences, setPreferences] = useState(seedPreferences);
+  const [accounts, setAccounts] = useState(seedAccounts);
   const [profile, setProfile] = useState<ProfileDraft>(() =>
     profileFromUser(getUser(locale)),
   );
@@ -210,7 +211,10 @@ export function SettingsForm() {
 
   return (
     <div className="space-y-3 sm:space-y-4">
-      <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+      <section
+        id="profile"
+        className="scroll-mt-24 rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5"
+      >
         {editingProfile ? (
           <form onSubmit={submitProfile} noValidate className="space-y-4">
             <div className="flex items-start gap-3">
@@ -378,7 +382,10 @@ export function SettingsForm() {
         )}
       </section>
 
-      <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+      <section
+        id="preferences"
+        className="scroll-mt-24 rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5"
+      >
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
@@ -481,13 +488,25 @@ export function SettingsForm() {
               ) : (
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    setAccounts((prev) =>
+                      prev.map((entry) =>
+                        entry.id === account.id
+                          ? {
+                              ...entry,
+                              connected: true,
+                              detail: "Northwind workspace",
+                              detailKey: undefined,
+                            }
+                          : entry,
+                      ),
+                    );
                     toast({
                       title: t("settings.form.connectTitle"),
                       description: t("settings.form.connectBody"),
-                      tone: "violet",
-                    })
-                  }
+                      tone: "mint",
+                    });
+                  }}
                   className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 >
                   {t("settings.form.connect")}

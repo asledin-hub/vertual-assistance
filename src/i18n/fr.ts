@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   "common.skipToContent": "Aller au contenu",
-  "common.phase2": "Phase 2",
+  "common.note": "Note",
   "common.dismiss": "Fermer la notification",
 
   "brand.tagline": "Votre journée, gérée en douceur.",
@@ -35,19 +35,10 @@ export const fr: Dictionary = {
   "userMenu.label": "Menu du profil",
   "userMenu.open": "Ouvrir le menu du profil",
   "userMenu.assistantPro": "Assistant pro",
-  "userMenu.profileTitle": "Profil",
-  "userMenu.profileBody":
-    "La modification du profil arrive avec la page des paramètres.",
-  "userMenu.profileWorkspace": "Profil et espace de travail",
-  "userMenu.preferencesTitle": "Préférences",
-  "userMenu.preferencesBody":
-    "Les préférences de notifications, de ton et d'agenda arrivent en phase 2.",
+  "userMenu.profile": "Profil",
+  "userMenu.workspace": "Espace de travail",
   "userMenu.preferences": "Préférences",
-  "userMenu.demoTitle": "Espace de démonstration",
-  "userMenu.demoBody":
-    "La connexion et la déconnexion Auth.js arrivent en phase 2.",
   "userMenu.signOut": "Se déconnecter",
-  "userMenu.phasePreview": "Aperçu phase 1 · données fictives",
 
   "notifications.label": "Notifications",
   "notifications.unreadAria": "Notifications, {count} non lues",
@@ -628,13 +619,13 @@ export const fr: Dictionary = {
   "reports.aria.toastTitle": "Suggestion appliquée",
   "reports.aria.toastBody":
     "Aria a tracé la prochaine étape. Revoyez-la dans votre plan hebdomadaire.",
-  "reports.phase.title": "Des rapports vivants",
+  "reports.phase.title": "Aperçu des rapports",
   "reports.phase.body":
-    "La phase 2 connecte des données réelles pour que chaque chiffre soit vrai, s'exporte proprement et puisse arriver dans votre boîte.",
+    "Cette vue résume votre semaine avec des données d'exemple afin de vérifier la mise en page et les insights avant de connecter des sources réelles.",
   "reports.phase.items": [
-    "Attribution du temps gagné en direct",
-    "Exports PDF et CSV hebdomadaires",
-    "Synthèses d'équipe et objectifs partagés",
+    "Temps gagné mis en avant",
+    "Vue récapitulative hebdomadaire",
+    "Répartition claire par catégorie",
   ],
   "reports.breakdown.email": "Tri des e-mails",
   "reports.breakdown.calendar": "Agenda et préparation",
@@ -649,13 +640,13 @@ export const fr: Dictionary = {
   "settings.title": "Paramètres",
   "settings.description":
     "De petits réglages, une grande différence. Décidez ce qu'Aria gère, quand elle s'exprime et ce qu'elle vous laisse.",
-  "settings.phase.title": "Comptes et sécurité",
+  "settings.phase.title": "Accès et sécurité",
   "settings.phase.body":
-    "Auth.js arrive en phase 2 avec la connexion Google, la gestion des sessions et des permissions par espace de travail pour votre équipe.",
+    "Gérez la connexion de votre équipe et les accès de cet espace de travail. Cette démo utilise des comptes d'exemple et des données de session locales.",
   "settings.phase.items": [
-    "Connexion Google et lien magique par e-mail",
-    "Accès limité pour les collaborateurs",
-    "Journal d'audit de chaque action de l'assistant",
+    "Connexion Google (démo)",
+    "Accès des membres de l'espace",
+    "Revue d'activité des actions clés",
   ],
   "settings.quiet.title": "Heures calmes",
   "settings.quiet.body":
@@ -668,11 +659,11 @@ export const fr: Dictionary = {
   "settings.workspace.plan": "Formule",
   "settings.workspace.planValue": "Assistant Pro",
   "settings.workspace.dataMode": "Mode de données",
-  "settings.workspace.dataModeValue": "Fictif · Phase 1",
+  "settings.workspace.dataModeValue": "Données d'exemple",
   "settings.workspace.lastSync": "Dernière synchro",
   "settings.workspace.lastSyncValue": "Aujourd'hui, 8h30",
   "settings.workspace.privacy":
-    "Rien ne quitte cet espace de démonstration. Toutes les données sont fictives et locales.",
+    "Cet espace de travail utilise des données d'exemple pour l'évaluation. Rien n'est connecté à un backend en direct.",
   "settings.form.editProfile": "Modifier le profil",
   "settings.form.profileTitle": "Modification du profil",
   "settings.form.profileBody":
@@ -691,14 +682,14 @@ export const fr: Dictionary = {
     "Vos informations de profil ont été mises à jour pour cette session.",
   "settings.form.howTitle": "Comment Aria travaille pour vous",
   "settings.form.howSubtitle":
-    "Les préférences s'appliquent dès la prochaine synchro · changements simulés en phase 1",
+    "Choisissez comment Aria vous accompagne. Les modifications sont enregistrées pour cet espace de démo.",
   "settings.form.active": "{count} actives",
   "settings.form.accounts": "Comptes connectés",
   "settings.form.connected": "Connecté",
   "settings.form.connect": "Connecter",
-  "settings.form.connectTitle": "Connecter Slack",
+  "settings.form.connectTitle": "Slack connecté",
   "settings.form.connectBody":
-    "Les connexions OAuth sont activées en phase 2, avec Auth.js.",
+    "Slack a été connecté à cet espace de travail pour les notifications de démo.",
   "settings.form.prefs.briefTitle": "Brief du matin à 8h30",
   "settings.form.prefs.briefBody":
     "Un seul digest des e-mails, événements et tâches avant votre première réunion.",
@@ -713,8 +704,7 @@ export const fr: Dictionary = {
     "Refuser ou replanifier les invitations qui tombent pendant le travail profond.",
   "settings.form.toggleOn": "{title} activé",
   "settings.form.toggleOff": "{title} désactivé",
-  "settings.form.saved":
-    "Enregistré. Aria suivra cela dès la prochaine synchronisation.",
+  "settings.form.saved": "Enregistré pour cet espace de travail.",
   "settings.form.paused":
     "En pause. Vous pouvez le réactiver à tout moment.",
   "settings.account.gmail": "Gmail",
@@ -748,26 +738,23 @@ export const fr: Dictionary = {
     "Reprenez exactement là où votre assistant s'est arrêté.",
   "login.demoCredentials": "Identifiants de démo pré-remplis",
   "login.previewNote":
-    "Ceci est l'aperçu de l'interface de la phase 1. Chaque écran utilise des données fictives, n'hésitez pas à cliquer — rien n'est envoyé.",
+    "Données d'exemple pour évaluation. Explorez librement — les actions restent dans cette démo.",
   "login.copyright": "© 2026 Aria",
   "login.calmByDesign": "Calme par conception",
-  "login.mockData": "Données fictives · Phase 1",
+  "login.mockData": "Données d'exemple",
   "login.form.workEmail": "E-mail professionnel",
   "login.form.emailPlaceholder": "vous@entreprise.com",
   "login.form.password": "Mot de passe",
   "login.form.forgot": "Mot de passe oublié ?",
-  "login.form.forgotTitle": "Réinitialisation du mot de passe",
+  "login.form.forgotTitle": "Lien de r?initialisation envoy?",
   "login.form.forgotBody":
-    "Les liens magiques et la réinitialisation arrivent avec Auth.js en phase 2.",
+    "Si un compte existe pour cette adresse e-mail, vous recevrez bient?t un lien de r?initialisation.",
   "login.form.showPassword": "Afficher le mot de passe",
   "login.form.hidePassword": "Masquer le mot de passe",
   "login.form.opening": "Ouverture de votre espace…",
   "login.form.signIn": "Connectez-vous à Aria",
-  "login.form.phaseNote":
-    "Aperçu phase 1 · connexion simulée. Auth.js et les vrais comptes arrivent en phase 2.",
   "login.form.welcomeTitle": "Bon retour, Alex",
-  "login.form.welcomeBody":
-    "La connexion est simulée en phase 1. Auth.js prend le relais en phase 2.",
+  "login.form.welcomeBody": "Redirection vers votre tableau de bord.",
 
   "notFound.eyebrow": "404 · Hors de la carte",
   "notFound.title": "Cette page n'est pas au programme du jour.",

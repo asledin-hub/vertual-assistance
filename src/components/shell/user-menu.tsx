@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Building2,
   ChevronDown,
   LogOut,
   SlidersHorizontal,
@@ -10,16 +11,14 @@ import { getUser } from "@/lib/mock/user";
 import { useI18n } from "@/i18n/provider";
 import { Avatar } from "@/components/ui/avatar";
 import { Popover } from "@/components/ui/popover";
-import { useToast } from "@/components/ui/toast";
+import { LocalizedLink } from "@/components/i18n/localized-link";
+
+const menuItemClassName =
+  "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-[#f6f7ff] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30";
 
 export function UserMenu() {
   const { locale, t } = useI18n();
   const currentUser = getUser(locale);
-  const { toast } = useToast();
-
-  function handleAction(title: string, description: string) {
-    toast({ title, description, tone: "blue" });
-  }
 
   return (
     <Popover
@@ -64,54 +63,44 @@ export function UserMenu() {
           </div>
 
           <div className="p-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                close();
-                handleAction(
-                  t("userMenu.profileTitle"),
-                  t("userMenu.profileBody"),
-                );
-              }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-[#f6f7ff] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            <LocalizedLink
+              href="/settings#profile"
+              onClick={close}
+              className={menuItemClassName}
             >
-              <UserRound className="size-3.5" />
-              {t("userMenu.profileWorkspace")}
-            </button>
+              <UserRound className="size-3.5 shrink-0" />
+              {t("userMenu.profile")}
+            </LocalizedLink>
 
-            <button
-              type="button"
-              onClick={() => {
-                close();
-                handleAction(
-                  t("userMenu.preferencesTitle"),
-                  t("userMenu.preferencesBody"),
-                );
-              }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-[#f6f7ff] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            <LocalizedLink
+              href="/settings#workspace"
+              onClick={close}
+              className={menuItemClassName}
             >
-              <SlidersHorizontal className="size-3.5" />
+              <Building2 className="size-3.5 shrink-0" />
+              {t("userMenu.workspace")}
+            </LocalizedLink>
+
+            <LocalizedLink
+              href="/settings#preferences"
+              onClick={close}
+              className={menuItemClassName}
+            >
+              <SlidersHorizontal className="size-3.5 shrink-0" />
               {t("userMenu.preferences")}
-            </button>
+            </LocalizedLink>
           </div>
 
           <div className="border-t border-line p-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                close();
-                handleAction(t("userMenu.demoTitle"), t("userMenu.demoBody"));
-              }}
+            <LocalizedLink
+              href="/login"
+              onClick={close}
               className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-[#e0453a] transition-colors hover:bg-[#feeceb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0453a]/30"
             >
-              <LogOut className="size-3.5" />
+              <LogOut className="size-3.5 shrink-0" />
               {t("userMenu.signOut")}
-            </button>
+            </LocalizedLink>
           </div>
-
-          <p className="border-t border-line px-4 py-2 text-[10.5px] font-medium text-ink-muted">
-            {t("userMenu.phasePreview")}
-          </p>
         </div>
       )}
     </Popover>

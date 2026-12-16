@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const ar: Dictionary = {
   "common.skipToContent": "تخطَّ إلى المحتوى",
-  "common.phase2": "المرحلة 2",
+  "common.note": "??????",
   "common.dismiss": "إغلاق التنبيه",
 
   "brand.tagline": "يومك، في هدوء تام.",
@@ -35,18 +35,10 @@ export const ar: Dictionary = {
   "userMenu.label": "قائمة الملف الشخصي",
   "userMenu.open": "فتح قائمة الملف الشخصي",
   "userMenu.assistantPro": "المساعد برو",
-  "userMenu.profileTitle": "الملف الشخصي",
-  "userMenu.profileBody": "تعديل الملف الشخصي متاح في صفحة الإعدادات.",
-  "userMenu.profileWorkspace": "الملف الشخصي ومساحة العمل",
-  "userMenu.preferencesTitle": "التفضيلات",
-  "userMenu.preferencesBody":
-    "تفضيلات التنبيهات والنبرة والتقويم ستصل في المرحلة 2.",
+  "userMenu.profile": "الملف الشخصي",
+  "userMenu.workspace": "مساحة العمل",
   "userMenu.preferences": "التفضيلات",
-  "userMenu.demoTitle": "مساحة العمل التجريبية",
-  "userMenu.demoBody":
-    "تسجيل الدخول والخروج عبر Auth.js سيصل في المرحلة 2.",
   "userMenu.signOut": "تسجيل الخروج",
-  "userMenu.phasePreview": "معاينة المرحلة 1 · بيانات تجريبية",
 
   "notifications.label": "التنبيهات",
   "notifications.unreadAria": "التنبيهات، {count} غير مقروء",
@@ -616,13 +608,13 @@ export const ar: Dictionary = {
   "reports.aria.applied": "تم التطبيق",
   "reports.aria.toastTitle": "تم تطبيق الاقتراح",
   "reports.aria.toastBody": "رسمت آريا الخطوة التالية. راجعها في خطتك الأسبوعية.",
-  "reports.phase.title": "تقارير بنبض",
+  "reports.phase.title": "ملخص التقارير",
   "reports.phase.body":
-    "تربط المرحلة 2 البيانات الحيّة لتصبح كل الأرقام حقيقية، وتُصدَّر بسهولة، ويمكن جدولتها لتصل إلى بريدك.",
+    "يعرض هذا القسم ملخص أسبوعك باستخدام بيانات تجريبية لمساحة العمل حتى تتمكن من مراجعة التخطيط والرؤى قبل ربط المصادر الحية.",
   "reports.phase.items": [
-    "إسناد حيّ للوقت الموفّر",
-    "تصدير أسبوعي PDF وCSV",
-    "ملخّصات الفريق والأهداف المشتركة",
+    "أبرز ما تم توفيره من وقت",
+    "عرض ملخص أسبوعي",
+    "تصنيف واضح للفئات",
   ],
   "reports.breakdown.email": "فرز البريد",
   "reports.breakdown.calendar": "التقويم والتحضير",
@@ -636,13 +628,13 @@ export const ar: Dictionary = {
   "settings.title": "الإعدادات",
   "settings.description":
     "تحكم بسيط، فرق كبير. قرّر ما تتولّاه آريا، ومتى تتحدث، وما تتركه لك.",
-  "settings.phase.title": "الحسابات والأمان",
+  "settings.phase.title": "الوصول والأمان",
   "settings.phase.body":
-    "يصل Auth.js في المرحلة 2 مع تسجيل الدخول عبر Google وإدارة الجلسات وأذونات لكل مساحة عمل لفريقك.",
+    "أدر طريقة تسجيل دخول فريقك وما يمكن لمساحة العمل الوصول إليه. يستخدم هذا العرض التجريبي حسابات نموذجية وبيانات جلسة محلية.",
   "settings.phase.items": [
-    "تسجيل دخول عبر Google والرابط السحري",
-    "وصول محدّد للمتعاونين",
-    "سجل تدقيق لكل إجراء للمساعد",
+    "تسجيل الدخول عبر Google (تجريبي)",
+    "وصول أعضاء مساحة العمل",
+    "مراجعة النشاط للإجراءات المهمة",
   ],
   "settings.quiet.title": "ساعات الهدوء",
   "settings.quiet.body":
@@ -655,11 +647,11 @@ export const ar: Dictionary = {
   "settings.workspace.plan": "الخطة",
   "settings.workspace.planValue": "المساعد برو",
   "settings.workspace.dataMode": "وضع البيانات",
-  "settings.workspace.dataModeValue": "تجريبي · المرحلة 1",
+  "settings.workspace.dataModeValue": "بيانات تجريبية",
   "settings.workspace.lastSync": "آخر مزامنة",
   "settings.workspace.lastSyncValue": "اليوم، 8:30 ص",
   "settings.workspace.privacy":
-    "لا شيء يغادر مساحة العمل التجريبية. كل البيانات محتوى تجريبي محلي.",
+    "تستخدم مساحة العمل هذه بيانات تجريبية للتقييم. لا يوجد اتصال بواجهة خلفية حية.",
   "settings.form.editProfile": "تعديل الملف الشخصي",
   "settings.form.profileTitle": "تعديل الملف الشخصي",
   "settings.form.profileBody":
@@ -678,14 +670,14 @@ export const ar: Dictionary = {
     "تم تحديث بيانات ملفك الشخصي لهذه الجلسة.",
   "settings.form.howTitle": "كيف تعمل آريا من أجلك",
   "settings.form.howSubtitle":
-    "تُطبَّق التفضيلات من المزامنة التالية · التغييرات تجريبية في المرحلة 1",
+    "اختر كيف يدعمك Aria خلال يومك. يتم حفظ التغييرات في مساحة العمل التجريبية هذه.",
   "settings.form.active": "{count} نشِط",
   "settings.form.accounts": "الحسابات المتصلة",
   "settings.form.connected": "متصل",
   "settings.form.connect": "اتصال",
-  "settings.form.connectTitle": "ربط Slack",
+  "settings.form.connectTitle": "تم ربط Slack",
   "settings.form.connectBody":
-    "اتصالات OAuth متاحة في المرحلة 2 مع Auth.js.",
+    "تم ربط Slack بمساحة العمل هذه لإشعارات العرض التجريبي.",
   "settings.form.prefs.briefTitle": "ملخّص صباحي الساعة 8:30 ص",
   "settings.form.prefs.briefBody":
     "ملخّص واحد للبريد والأحداث والمهام قبل أول اجتماع لك.",
@@ -700,7 +692,7 @@ export const ar: Dictionary = {
     "ارفض أو أعد جدولة الدعوات التي تقع داخل وقت العمل العميق.",
   "settings.form.toggleOn": "{title} مفعّل",
   "settings.form.toggleOff": "{title} متوقف",
-  "settings.form.saved": "تم الحفظ. ستتبع آريا هذا من المزامنة التالية.",
+  "settings.form.saved": "تم الحفظ لمساحة العمل هذه.",
   "settings.form.paused": "تم الإيقاف. يمكنك إعادة تفعيله في أي وقت.",
   "settings.account.gmail": "Gmail",
   "settings.account.calendarName": "تقويم Google",
@@ -732,26 +724,23 @@ export const ar: Dictionary = {
   "login.signInSubtitle": "أكمل من حيث توقّف مساعدك تمامًا.",
   "login.demoCredentials": "بيانات الدخول التجريبية معبّأة مسبقًا",
   "login.previewNote":
-    "هذه معاينة واجهة المرحلة 1. كل الشاشات تستخدم بيانات تجريبية، فجرّب النقر بحرية — لا يُرسل أي شيء إلى أي مكان.",
+    "بيانات تجريبية للتقييم. تصفّح مساحة العمل بحرية — الإجراءات تبقى داخل هذا العرض التجريبي.",
   "login.copyright": "© 2026 آريا",
   "login.calmByDesign": "هدوء بالتصميم",
-  "login.mockData": "بيانات تجريبية · المرحلة 1",
+  "login.mockData": "بيانات تجريبية",
   "login.form.workEmail": "بريد العمل",
   "login.form.emailPlaceholder": "you@company.com",
   "login.form.password": "كلمة المرور",
   "login.form.forgot": "نسيت كلمة المرور؟",
-  "login.form.forgotTitle": "إعادة تعيين كلمة المرور",
+  "login.form.forgotTitle": "تم إرسال رابط إعادة التعيين",
   "login.form.forgotBody":
-    "الروابط السحرية وإعادة تعيين كلمة المرور ستصل مع Auth.js في المرحلة 2.",
+    "إذا كان هناك حساب مرتبط بهذا البريد، فستصلك رسالة لإعادة تعيين كلمة المرور قريبًا.",
   "login.form.showPassword": "إظهار كلمة المرور",
   "login.form.hidePassword": "إخفاء كلمة المرور",
   "login.form.opening": "جارٍ فتح مساحة عملك…",
   "login.form.signIn": "سجّل الدخول إلى آريا",
-  "login.form.phaseNote":
-    "معاينة المرحلة 1 · تسجيل الدخول تجريبي. Auth.js والحسابات الحقيقية ستصل في المرحلة 2.",
   "login.form.welcomeTitle": "مرحبًا بعودتك، أليكس",
-  "login.form.welcomeBody":
-    "تسجيل الدخول تجريبي في المرحلة 1. يتولّاه Auth.js في المرحلة 2.",
+  "login.form.welcomeBody": "جارٍ نقلك إلى لوحة التحكم.",
 
   "notFound.eyebrow": "404 · خارج الخريطة",
   "notFound.title": "هذه الصفحة ليست في خطة اليوم.",
