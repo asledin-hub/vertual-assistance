@@ -461,12 +461,25 @@ export function SettingsForm() {
                 ring
               />
               <div className="min-w-0">
-                <h2 className="font-display text-[15px] font-bold tracking-tight text-ink">
-                  {t("settings.form.profileTitle")}
+                <h2 className="truncate font-display text-[15px] font-bold tracking-tight text-ink">
+                  {profileDraft.name || profile.name}
                 </h2>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink-muted">
-                  {t("settings.form.profileBody")}
+                <p className="mt-1 text-[12.5px] font-medium text-ink-muted">
+                  {profileDraft.email || profile.email}
                 </p>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-[#e8f9f1] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#2fa873]">
+                    <ShieldCheck className="size-2.5 shrink-0" />
+                    <span className="truncate">{profileDraft.role || profile.role}</span>
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-[#edf1ff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3d5ff0]">
+                    {t(
+                      currentUser.accountRole === "admin"
+                        ? "common.roleAdmin"
+                        : "common.roleMember",
+                    )}
+                  </span>
+                </div>
               </div>
             </div>
 
