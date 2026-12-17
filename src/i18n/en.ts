@@ -741,6 +741,7 @@ export const en = {
   "login.mockData": "Sample data",
   "login.form.workEmail": "Work email",
   "login.form.emailPlaceholder": "you@company.com",
+  "login.form.accountRole": "Account role",
   "login.form.password": "Password",
   "login.form.forgot": "Forgot password?",
   "login.form.forgotTitle": "Reset link sent",
@@ -752,6 +753,9 @@ export const en = {
   "login.form.signIn": "Sign in to Aria",
   "login.form.welcomeTitle": "Welcome back, Alex",
   "login.form.welcomeBody": "Taking you to your dashboard.",
+  "settings.form.profileAccessTitle": "Access restricted",
+  "settings.form.profileAccessBody": "Only workspace admins can edit profile details.",
+  "settings.form.connectAdminOnly": "Admins only",
 
   "notFound.eyebrow": "404 · Off the map",
   "notFound.title": "This page isn't on today's plan.",

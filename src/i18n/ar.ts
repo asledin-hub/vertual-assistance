@@ -737,6 +737,7 @@ export const ar: Dictionary = {
   "login.mockData": "بيانات تجريبية",
   "login.form.workEmail": "بريد العمل",
   "login.form.emailPlaceholder": "you@company.com",
+  "login.form.accountRole": "دور الحساب",
   "login.form.password": "كلمة المرور",
   "login.form.forgot": "نسيت كلمة المرور؟",
   "login.form.forgotTitle": "تم إرسال رابط إعادة التعيين",
@@ -748,6 +749,9 @@ export const ar: Dictionary = {
   "login.form.signIn": "سجّل الدخول إلى آريا",
   "login.form.welcomeTitle": "مرحبًا بعودتك، أليكس",
   "login.form.welcomeBody": "جارٍ نقلك إلى لوحة التحكم.",
+  "settings.form.profileAccessTitle": "الوصول محظور",
+  "settings.form.profileAccessBody": "يمكن فقط لمسؤولي العمل تعديل تفاصيل الملف الشخصي.",
+  "settings.form.connectAdminOnly": "للمسؤولين فقط",
 
   "notFound.eyebrow": "404 · خارج الخريطة",
   "notFound.title": "هذه الصفحة ليست في خطة اليوم.",

@@ -751,6 +751,7 @@ export const fr: Dictionary = {
   "login.mockData": "Données d'exemple",
   "login.form.workEmail": "E-mail professionnel",
   "login.form.emailPlaceholder": "vous@entreprise.com",
+  "login.form.accountRole": "Rôle du compte",
   "login.form.password": "Mot de passe",
   "login.form.forgot": "Mot de passe oublié ?",
   "login.form.forgotTitle": "Lien de r?initialisation envoy?",
@@ -762,6 +763,9 @@ export const fr: Dictionary = {
   "login.form.signIn": "Connectez-vous à Aria",
   "login.form.welcomeTitle": "Bon retour, Alex",
   "login.form.welcomeBody": "Redirection vers votre tableau de bord.",
+  "settings.form.profileAccessTitle": "Accès restreint",
+  "settings.form.profileAccessBody": "Seuls les administrateurs de l'espace de travail peuvent modifier les détails du profil.",
+  "settings.form.connectAdminOnly": "Admins uniquement",
 
   "notFound.eyebrow": "404 · Hors de la carte",
   "notFound.title": "Cette page n'est pas au programme du jour.",

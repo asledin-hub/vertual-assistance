@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import type { Company, UserProfile } from "@/lib/types";
+import type { Company, UserProfile, AccountRole } from "@/lib/types";
 
 export const company: Company = {
   id: "company_northwind",
@@ -108,9 +108,9 @@ const users: Record<Locale, { admin: UserProfile; member: UserProfile }> = {
   },
 };
 
-/** Current mock session user (admin). Replace with Auth.js session in phase 2. */
-export function getUser(locale: Locale): UserProfile {
-  return users[locale].admin;
+/** Current mock session user. Defaults to admin; pass "member" for the demo member user. */
+export function getUser(locale: Locale, accountRole: AccountRole = "admin"): UserProfile {
+  return users[locale][accountRole as "admin" | "member"];
 }
 
 export function getUsers(locale: Locale): UserProfile[] {

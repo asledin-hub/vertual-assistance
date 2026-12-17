@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
 import { Avatar } from "@/components/ui/avatar";
 import { useToast } from "@/components/ui/toast";
+import { useSession } from "@/components/shell/auth-context";
+import { isAdmin } from "@/lib/roles";
 
 type Preference = {
   id: string;
@@ -131,6 +133,8 @@ const accountTone = {
 export function SettingsForm() {
   const { locale, t } = useI18n();
   const { toast } = useToast();
+  const { session } = useSession();
+  const canEdit = isAdmin(session);
   const [preferences, setPreferences] = useState(seedPreferences);
   const [accounts, setAccounts] = useState(seedAccounts);
   const [profile, setProfile] = useState<ProfileDraft>(() =>
@@ -384,7 +388,11 @@ export function SettingsForm() {
 
             <button
               type="button"
-              onClick={openProfileEditor}
+              onClick={canEdit ? openProfileEditor : () => toast({
+                title: t("settings.form.profileAccessTitle"),
+                description: t("settings.form.profileAccessBody"),
+                tone: "slate",
+              })}
               className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#f7f8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             >
               <Pencil className="size-3" />
@@ -497,7 +505,7 @@ export function SettingsForm() {
                   <Check className="size-2.5" strokeWidth={3} />
                   {t("settings.form.connected")}
                 </span>
-              ) : (
+              ) : canEdit ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -523,6 +531,10 @@ export function SettingsForm() {
                 >
                   {t("settings.form.connect")}
                 </button>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f5fb] px-2 py-0.5 text-[11px] font-bold text-ink-muted">
+                  {t("settings.form.connectAdminOnly")}
+                </span>
               )}
             </li>
           ))}
