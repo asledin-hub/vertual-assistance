@@ -174,4 +174,14 @@ export interface UserProfile {
   support: string;
   dateLabel: string;
   lastSync: string;
+  /** Optimistic locking version for conflict detection. */
+  version: number;
+}
+
+/** Invitation payload for adding a new team member (admin only). */
+export interface InviteMemberInput {
+  name: string;
+  email: string;
+  role: string; // job title
+  accountRole: AccountRole;
 }

@@ -6,7 +6,7 @@ import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-reac
 import { useI18n } from "@/i18n/provider";
 import { useToast } from "@/components/ui/toast";
 import { useSession } from "@/components/shell/auth-context";
-import { getCompany, getUser } from "@/lib/mock/user";
+import { getCompany, getUserByEmail, getAccountRoleFromEmail } from "@/lib/mock/user";
 
 export function LoginForm() {
   const router = useRouter();
@@ -17,11 +17,21 @@ export function LoginForm() {
   const [password, setPassword] = useState("aria-demo");
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<"admin" | "member">("admin");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
+
+    const normalizedEmail = email.toLowerCase().trim();
+    const user = getUserByEmail(locale, normalizedEmail);
+    if (!user) {
+      toast({
+        title: t("login.form.unknownEmailTitle"),
+        description: t("login.form.unknownEmailBody"),
+        tone: "rose",
+      });
+      return;
+    }
 
     setPending(true);
     toast({
@@ -30,7 +40,6 @@ export function LoginForm() {
       tone: "mint",
     });
 
-    const user = getUser(locale, selectedRole);
     const company = getCompany();
 
     window.setTimeout(() => {
@@ -69,24 +78,9 @@ export function LoginForm() {
             placeholder={t("login.form.emailPlaceholder")}
           />
         </div>
-      </div>
-
-      <div className="mb-3 flex items-center gap-2">
-        <label
-          htmlFor="role-selector"
-          className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted"
-        >
-          {t("login.form.accountRole")}
-        </label>
-        <select
-          id="role-selector"
-          value={selectedRole}
-          onChange={(event) => setSelectedRole(event.target.value as "admin" | "member")}
-          className="ml-2 rounded-xl border border-line bg-[#f8f9ff] ps-3 pe-8 text-[12px] text-ink focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15 appearance-none"
-        >
-          <option value="admin">{t("common.roleAdmin")}</option>
-          <option value="member">{t("common.roleMember")}</option>
-        </select>
+        <p className="mt-1.5 text-[11px] text-ink-muted">
+          {t("login.form.emailRoleHint")}
+        </p>
       </div>
 
       <div>
