@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getCompany, getUser, getUsers } from "@/lib/mock/user";
 import type { Dictionary } from "@/i18n/en";
+import type { AccountRole, UserProfile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
 import { Avatar } from "@/components/ui/avatar";
@@ -144,7 +145,7 @@ export function SettingsForm() {
   const [profileErrors, setProfileErrors] = useState<ProfileErrors>({});
   const [editingProfile, setEditingProfile] = useState(false);
   const company = getCompany();
-  const teamMembers = getUsers(locale);
+  const [teamMembers, setTeamMembers] = useState<UserProfile[]>(() => getUsers(locale));
 
   function openProfileEditor() {
     setProfileDraft(profile);
@@ -566,6 +567,7 @@ export function SettingsForm() {
               member.accountRole === "admin"
                 ? t("common.roleAdmin")
                 : t("common.roleMember");
+            const isAdminUser = member.accountRole === "admin";
 
             return (
               <li
@@ -593,16 +595,42 @@ export function SettingsForm() {
                     {member.email}
                   </p>
                 </div>
-                <span
-                  className={cn(
-                    "inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold",
-                    member.accountRole === "admin"
-                      ? "bg-[#edf1ff] text-[#3d5ff0]"
-                      : "bg-[#f4f5fb] text-ink-soft",
+                <div className="flex items-center gap-2">
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold",
+                      isAdminUser
+                        ? "bg-[#edf1ff] text-[#3d5ff0]"
+                        : "bg-[#f4f5fb] text-ink-soft",
+                    )}
+                  >
+                    {roleLabel}
+                  </span>
+                  {canEdit && !isCurrentUser && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTeamMembers((prev: typeof teamMembers) =>
+                          prev.map((m) =>
+                            m.id === member.id
+                              ? { ...m, accountRole: isAdminUser ? ("member" as AccountRole) : ("admin" as AccountRole) }
+                              : m,
+                          ),
+                        );
+                        toast({
+                          title: isAdminUser
+                            ? t("settings.team.demotedTitle")
+                            : t("settings.team.promotedTitle"),
+                          description: t("settings.team.roleChangedBody", { name: member.name }),
+                          tone: "mint",
+                        });
+                      }}
+                      className="text-[11px] font-semibold text-primary transition-colors hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                    >
+                      {isAdminUser ? t("settings.team.makeMember") : t("settings.team.makeAdmin")}
+                    </button>
                   )}
-                >
-                  {roleLabel}
-                </span>
+                </div>
               </li>
             );
           })}

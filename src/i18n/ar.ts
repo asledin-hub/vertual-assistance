@@ -752,6 +752,11 @@ export const ar: Dictionary = {
   "settings.form.profileAccessTitle": "الوصول محظور",
   "settings.form.profileAccessBody": "يمكن فقط لمسؤولي العمل تعديل تفاصيل الملف الشخصي.",
   "settings.form.connectAdminOnly": "للمسؤولين فقط",
+  "settings.team.makeAdmin": "جعل مسؤولاً",
+  "settings.team.makeMember": "جعل عضواً",
+  "settings.team.promotedTitle": "تمت الترقية لمسؤول",
+  "settings.team.demotedTitle": "تم التغيير لعضو",
+  "settings.team.roleChangedBody": "تم تحديث دور {name}.",
 
   "notFound.eyebrow": "404 · خارج الخريطة",
   "notFound.title": "هذه الصفحة ليست في خطة اليوم.",

@@ -756,6 +756,11 @@ export const en = {
   "settings.form.profileAccessTitle": "Access restricted",
   "settings.form.profileAccessBody": "Only workspace admins can edit profile details.",
   "settings.form.connectAdminOnly": "Admins only",
+  "settings.team.makeAdmin": "Make admin",
+  "settings.team.makeMember": "Make member",
+  "settings.team.promotedTitle": "Promoted to admin",
+  "settings.team.demotedTitle": "Changed to member",
+  "settings.team.roleChangedBody": "{name}'s role has been updated.",
 
   "notFound.eyebrow": "404 · Off the map",
   "notFound.title": "This page isn't on today's plan.",

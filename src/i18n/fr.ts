@@ -766,6 +766,11 @@ export const fr: Dictionary = {
   "settings.form.profileAccessTitle": "Accès restreint",
   "settings.form.profileAccessBody": "Seuls les administrateurs de l'espace de travail peuvent modifier les détails du profil.",
   "settings.form.connectAdminOnly": "Admins uniquement",
+  "settings.team.makeAdmin": "Promouvoir admin",
+  "settings.team.makeMember": "Rétrograder membre",
+  "settings.team.promotedTitle": "Promu administrateur",
+  "settings.team.demotedTitle": "Retourné membre",
+  "settings.team.roleChangedBody": "Le rôle de {name} a été mis à jour.",
 
   "notFound.eyebrow": "404 · Hors de la carte",
   "notFound.title": "Cette page n'est pas au programme du jour.",
