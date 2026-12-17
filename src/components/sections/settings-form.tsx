@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, useEffect, useRef } from "react";
+import { useState, type FormEvent, useEffect } from "react";
 import {
   Bell,
   CalendarClock,
@@ -443,6 +443,8 @@ export function SettingsForm() {
     return adminEmails.includes(normalizedEmail) ? "admin" : "member";
   }
 
+  const currentUser = getUser(locale);
+
   return (
     <div className="space-y-3 sm:space-y-4">
       <section
@@ -564,95 +566,76 @@ export function SettingsForm() {
               </label>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={cancelProfileEditing}
-                className="rounded-xl border border-line bg-white px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-line/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                className="rounded-xl border border-line bg-white px-3 py-2 text-[12.5px] font-semibold text-ink-soft transition-colors hover:bg-[#f7f8ff] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               >
                 {t("settings.form.profileCancel")}
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[linear-gradient(135deg,#4b71fa,#5a43ad)] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               >
+                <Check className="size-3.5" />
                 {t("settings.form.profileSave")}
               </button>
             </div>
           </form>
         ) : (
-          <>
-            <div className="flex items-start gap-3">
-              <Avatar initials={initialsForName(profile.name)} tone="blue" size="lg" ring />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <Avatar
+                initials={initialsForName(profile.name)}
+                tone="blue"
+                size="lg"
+                ring
+              />
               <div className="min-w-0">
-                <h2 className="font-display text-[15px] font-bold tracking-tight text-ink">
-                  {t("settings.form.profileTitle")}
+                <h2 className="truncate font-display text-[15px] font-bold tracking-tight text-ink">
+                  {profile.name}
                 </h2>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink-muted">
-                  {t("settings.form.profileBody")}
+                <p className="break-words text-[12.5px] font-medium text-ink-muted">
+                  {profile.email}
                 </p>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-[#e8f9f1] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#2fa873]">
+                    <ShieldCheck className="size-2.5 shrink-0" />
+                    <span className="truncate">{profile.role}</span>
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-[#edf1ff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3d5ff0]">
+                    {t(
+                      currentUser.accountRole === "admin"
+                        ? "common.roleAdmin"
+                        : "common.roleMember",
+                    )}
+                  </span>
+                </div>
               </div>
             </div>
-            <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="sm:col-span-2">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-                  {t("settings.form.profileName")}
-                </dt>
-                <dd className="mt-0.5 truncate font-medium text-ink">{profile.name}</dd>
-              </div>
-              <div className="sm:col-span-2">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-                  {t("settings.form.profileEmail")}
-                </dt>
-                <dd className="mt-0.5 truncate font-medium text-ink">{profile.email}</dd>
-              </div>
-              <div className="sm:col-span-2">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-                  {t("settings.form.profileRole")}
-                </dt>
-                <dd className="mt-0.5 truncate font-medium text-ink">{profile.role}</dd>
-              </div>
-            </dl>
-            {canEdit && (
-              <div className="mt-4">
-                <button
-                  type="button"
-                  onClick={openProfileEditor}
-                  className="flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-line/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-                >
-                  <Pencil className="size-3.5" />
-                  {t("settings.form.editProfile")}
-                </button>
-              </div>
-            )}
-            {!canEdit && (
-              <div className="mt-4">
-                <button
-                  type="button"
-                  onClick={() =>
-                    toast({
-                      title: t("settings.form.profileAccessTitle"),
-                      description: t("settings.form.profileAccessBody"),
-                      tone: "rose",
-                    })
-                  }
-                  className="flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-line/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-                >
-                  <Pencil className="size-3.5" />
-                  {t("settings.form.editProfile")}
-                </button>
-              </div>
-            )}
-          </>
+
+            <button
+              type="button"
+              onClick={canEdit ? openProfileEditor : () => toast({
+                title: t("settings.form.profileAccessTitle"),
+                description: t("settings.form.profileAccessBody"),
+                tone: "slate",
+              })}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#f7f8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            >
+              <Pencil className="size-3" />
+              {t("settings.form.editProfile")}
+            </button>
+          </div>
         )}
       </section>
 
       <section
-        id="how"
-        className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5"
+        id="preferences"
+        className="scroll-mt-24 rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5"
       >
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="size-4 text-primary" />
+        <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
               {t("settings.form.howTitle")}
@@ -661,109 +644,104 @@ export function SettingsForm() {
               {t("settings.form.howSubtitle")}
             </p>
           </div>
+          <span className="hidden rounded-full bg-[#edf1ff] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#3d5ff0] sm:inline">
+            {t("settings.form.active", {
+              count: preferences.filter((item) => item.enabled).length,
+            })}
+          </span>
         </div>
 
-        <ul className="mt-3 space-y-2">
-          {preferences.map((preference) => (
-            <li
-              key={preference.id}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-line/80 bg-[#fbfbff] p-3"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span
-                  className={cn(
-                    "shrink-0 rounded-xl p-2",
-                    accountTone[preference.icon === Sparkles ? "rose" : preference.icon === Bell ? "blue" : preference.icon === Mail ? "violet" : "blue"],
-                  )}
-                >
-                  <preference.icon className="size-4 text-white" />
+        <ul className="mt-3 divide-y divide-line">
+          {preferences.map((preference) => {
+            const Icon = preference.icon;
+            const title = t(preference.titleKey);
+            return (
+              <li
+                key={preference.id}
+                className="flex items-center gap-3 py-3 first:pt-1 last:pb-0"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#f4f5fb] text-ink-soft">
+                  <Icon className="size-4" />
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate font-medium text-ink">
-                    {t(preference.titleKey)}
-                  </p>
-                  <p className="truncate text-[12px] text-ink-muted">
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13.5px] font-semibold text-ink">{title}</p>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-ink-soft">
                     {t(preference.bodyKey)}
                   </p>
                 </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => toggle(preference)}
-                role="switch"
-                aria-checked={preference.enabled}
-                className={cn(
-                  "shrink-0 relative h-6 w-11 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
-                  preference.enabled
-                    ? "bg-[linear-gradient(135deg,#4b71fa,#5a43ad)]"
-                    : "bg-line",
-                )}
-              >
-                <span
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={preference.enabled}
+                  aria-label={title}
+                  onClick={() => toggle(preference)}
                   className={cn(
-                    "absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
-                    preference.enabled && "translate-x-full rtl:-translate-x-full",
+                    "relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
+                    preference.enabled ? "bg-primary" : "bg-[#dfe2ee]",
                   )}
-                />
-              </button>
-            </li>
-          ))}
+                >
+                  <span
+                    className={cn(
+                      "absolute top-0.5 size-4 rounded-full bg-white shadow-sm transition-[inset-inline-start]",
+                      preference.enabled ? "start-[18px]" : "start-0.5",
+                    )}
+                  />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      <section
-        id="accounts"
-        className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Link2 className="size-4 text-primary" />
-            <div>
-              <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
-                {t("settings.form.accounts")}
-              </h2>
-              <p className="text-[12.5px] text-ink-muted">
-                {t("settings.form.accountsBody")}
-              </p>
-            </div>
-          </div>
+      <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+        <div className="flex items-center gap-2">
+          <Link2 className="size-4 text-primary" />
+          <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
+            {t("settings.form.accounts")}
+          </h2>
         </div>
 
         <ul className="mt-3 space-y-2">
           {accounts.map((account) => (
             <li
               key={account.id}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-line/80 bg-[#fbfbff] p-3"
+              className="flex items-center gap-3 rounded-2xl border border-line/80 bg-[#fbfbff] p-3"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className={cn("shrink-0 rounded-xl p-2", accountTone[account.tone])}>
-                  {account.id === "gmail" && <Mail className="size-4 text-white" />}
-                  {account.id === "calendar" && <CalendarClock className="size-4 text-white" />}
-                  {account.id === "slack" && <Check className="size-4 text-white" />}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate font-medium text-ink">
-                    {t(account.nameKey)}
-                  </p>
-                  <p className="truncate text-[12px] text-ink-muted">
-                    {account.detailKey ? t(account.detailKey) : account.detail ?? ""}
-                  </p>
-                </div>
+              <span
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-lg text-[12px] font-bold uppercase",
+                  accountTone[account.tone],
+                )}
+              >
+                {t(account.nameKey).slice(0, 1)}
+              </span>
+
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] font-semibold text-ink">
+                  {t(account.nameKey)}
+                </p>
+                <p className="truncate text-[12px] text-ink-muted">
+                  {account.detailKey
+                    ? t(account.detailKey)
+                    : (account.detail ?? "")}
+                </p>
               </div>
-              {canEdit ? (
-                account.connected ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#dcfce7] px-2 py-0.5 text-[11px] font-bold text-[#166534]">
-                    {t("settings.form.connected")}
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => connectAccount(account.id)}
-                    className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  >
-                    {t("settings.form.connect")}
-                  </button>
-                )
+
+              {account.connected ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#e8f9f1] px-2 py-0.5 text-[11px] font-bold text-[#2fa873]">
+                  <Check className="size-2.5" strokeWidth={3} />
+                  {t("settings.form.connected")}
+                </span>
+              ) : canEdit ? (
+                <button
+                  type="button"
+                  onClick={() => connectAccount(account.id)}
+                  className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                >
+                  {t("settings.form.connect")}
+                </button>
               ) : (
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f5fb] px-2 py-0.5 text-[11px] font-bold text-ink-muted">
                   {t("settings.form.connectAdminOnly")}
@@ -801,7 +779,7 @@ export function SettingsForm() {
 
         <ul className="mt-3 space-y-2">
           {teamMembers.map((member) => {
-            const isCurrentUser = member.id === getUser(locale).id;
+            const isCurrentUser = member.id === currentUser.id;
             const roleLabel =
               member.accountRole === "admin"
                 ? t("common.roleAdmin")
