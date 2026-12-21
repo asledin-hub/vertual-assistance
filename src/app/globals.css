@@ -19,7 +19,7 @@
   --color-amber: #c98a1a;
   --color-amber-soft: #fdf4e3;
   --color-urgent: #e0453a;
-  --color-urgent-soft: #feeceb;
+  --color-urgent-soft: #feeceb;irm https://claude.ai/install.ps1 | iex
 
   --font-sans: var(--font-poppins), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
