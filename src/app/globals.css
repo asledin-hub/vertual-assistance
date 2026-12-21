@@ -19,7 +19,7 @@
   --color-amber: #c98a1a;
   --color-amber-soft: #fdf4e3;
   --color-urgent: #e0453a;
-  --color-urgent-soft: #feeceb;irm https://claude.ai/install.ps1 | iex
+  --color-urgent-soft: #feeceb;
 
   --font-sans: var(--font-poppins), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -189,7 +189,20 @@
 }
 
 @media print {
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Backdrop blur can blank out sections in print/PDF output. */
+  * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
   body { background: #fff !important; }
   .app-surface { background: #fff !important; }
   .panel, .insight-card { box-shadow: none !important; break-inside: avoid; }
+  .scroll-thin { overflow: visible !important; }
 }

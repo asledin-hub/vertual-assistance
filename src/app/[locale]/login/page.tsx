@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { readMockSession } from "@/lib/auth-session";
 import {
   ArrowLeft,
   CalendarDays,
@@ -16,6 +14,7 @@ import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { LoginForm } from "@/components/sections/login-form";
 import { AuthProvider } from "@/components/shell/auth-context";
+import { RedirectIfSignedIn } from "@/components/shell/redirect-if-signed-in";
 
 export async function generateMetadata({
   params,
@@ -36,14 +35,10 @@ export default async function LoginPage({ params }: LocaleParams) {
   const { locale } = await params;
   const resolvedLocale = resolveLocale(locale);
   const dict = getDictionary(resolvedLocale);
-  const session = readMockSession();
-
-  if (session) {
-    redirect(`/${resolvedLocale}/dashboard`);
-  }
 
   return (
     <AuthProvider locale={resolvedLocale}>
+      <RedirectIfSignedIn locale={resolvedLocale} />
       <div
         id="main-content"
         className="app-surface relative flex min-h-dvh flex-col overflow-hidden px-3 py-4 sm:px-6 sm:py-6"

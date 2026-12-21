@@ -6,6 +6,7 @@ import type { Email, EmailAttachment, EmailFolder } from "@/lib/types";
 import { getEmails } from "@/lib/mock/emails";
 import { getUser } from "@/lib/mock/user";
 import { useI18n } from "@/i18n/provider";
+import { useSession } from "@/components/shell/auth-context";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { FolderRail } from "./folder-rail";
@@ -36,22 +37,49 @@ function inMailbox(email: Email, mailbox: Mailbox) {
   return email.folder === mailbox;
 }
 
-export function EmailWorkspace({ totalHandled }: { totalHandled: number }) {
+export function EmailWorkspace({
+  totalHandled,
+  initialEmailId,
+}: {
+  totalHandled: number;
+  initialEmailId?: string;
+}) {
   const { locale, t } = useI18n();
   const { toast } = useToast();
-  const user = getUser(locale);
+  const { session } = useSession();
+  const user = session?.user ?? getUser(locale);
 
-  const [items, setItems] = useState<Email[]>(() => getEmails(locale));
-  const [folder, setFolder] = useState<Mailbox>("inbox");
+  const [items, setItems] = useState<Email[]>(() => {
+    const seed = getEmails(locale);
+    if (!initialEmailId) return seed;
+    return seed.map((email) =>
+      email.id === initialEmailId ? { ...email, unread: false } : email,
+    );
+  });
+  const [folder, setFolder] = useState<Mailbox>(() => {
+    const target = initialEmailId
+      ? getEmails(locale).find((email) => email.id === initialEmailId)
+      : undefined;
+    return target?.folder ?? "inbox";
+  });
   const [filter, setFilter] = useState<EmailFilter>("all");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(() => {
-    const first = getEmails(locale).find((email) => email.folder === "inbox");
+    const seed = getEmails(locale);
+    if (initialEmailId && seed.some((email) => email.id === initialEmailId)) {
+      return initialEmailId;
+    }
+    const first = seed.find((email) => email.folder === "inbox");
     return first?.id ?? null;
   });
   const [view, setView] = useState<View>("read");
   const [compose, setCompose] = useState<ComposeDraft | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(() =>
+    Boolean(
+      initialEmailId &&
+        getEmails(locale).some((email) => email.id === initialEmailId),
+    ),
+  );
   const [tasks, setTasks] = useState<string[]>([]);
   const [followUps, setFollowUps] = useState<Record<string, string>>({});
   const [handledBoost, setHandledBoost] = useState(0);

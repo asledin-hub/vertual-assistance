@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { useFitCount } from "@/hooks/use-fit-count";
 import { Panel } from "@/components/ui/panel";
 import { Avatar } from "@/components/ui/avatar";
-import { useToast } from "@/components/ui/toast";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/i18n/provider";
 import { PanelHeader } from "./panel-header";
 import { PanelFooter } from "./panel-footer";
@@ -21,7 +21,6 @@ export function EmailPanel({
   className?: string;
 }) {
   const { ref, fit } = useFitCount(items.length, ROW_HEIGHT);
-  const { toast } = useToast();
   const { t } = useI18n();
 
   const urgentCount = items.filter((email) => email.urgent).length;
@@ -51,15 +50,8 @@ export function EmailPanel({
         <ul>
           {visible.map((email) => (
             <li key={email.id}>
-              <button
-                type="button"
-                onClick={() =>
-                  toast({
-                    title: email.subject,
-                    description: `${email.sender} · ${email.preview}`,
-                    tone: email.urgent ? "rose" : "blue",
-                  })
-                }
+              <LocalizedLink
+                href={`/email?email=${encodeURIComponent(email.id)}`}
                 className="group flex h-[58px] w-full items-center gap-2.5 rounded-xl px-2 text-start transition-colors hover:bg-[#f6f7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
               >
                 <Avatar
@@ -96,7 +88,7 @@ export function EmailPanel({
                     {email.subject}
                   </span>
                 </span>
-              </button>
+              </LocalizedLink>
             </li>
           ))}
         </ul>

@@ -18,9 +18,17 @@ export async function generateMetadata({
   };
 }
 
-export default async function CalendarPage({ params }: LocaleParams) {
+export default async function CalendarPage({
+  params,
+  searchParams,
+}: LocaleParams & {
+  searchParams: Promise<{ event?: string | string[] }>;
+}) {
   const { locale } = await params;
-  const dict = getDictionary(resolveLocale(locale));
+  const { event } = await searchParams;
+  const resolvedLocale = resolveLocale(locale);
+  const initialEventId = typeof event === "string" ? event : undefined;
+  const dict = getDictionary(resolvedLocale);
 
   return (
     <SectionShell className="lg:overflow-hidden">
@@ -31,7 +39,10 @@ export default async function CalendarPage({ params }: LocaleParams) {
         actions={<HeaderActions />}
       />
 
-      <CalendarWorkspace key={resolveLocale(locale)} />
+      <CalendarWorkspace
+        key={`${resolvedLocale}:${initialEventId ?? ""}`}
+        initialEventId={initialEventId}
+      />
     </SectionShell>
   );
 }

@@ -7,6 +7,7 @@ import { toneStyles } from "@/lib/tone";
 import type { FocusItem } from "@/lib/types";
 import { getUser } from "@/lib/mock/user";
 import { useI18n, stripLocale } from "@/i18n/provider";
+import { useSession } from "@/components/shell/auth-context";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { Brand } from "./brand";
 import { navItems } from "./nav-items";
@@ -30,7 +31,8 @@ export function SidebarBody({
 }) {
   const pathname = usePathname();
   const { locale, t } = useI18n();
-  const currentUser = getUser(locale);
+  const { session } = useSession();
+  const currentUser = session?.user ?? getUser(locale);
   const activePath = stripLocale(pathname ?? "", locale);
 
   return (

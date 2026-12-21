@@ -19,8 +19,8 @@ const menuItemClassName =
 
 export function UserMenu() {
   const { locale, t } = useI18n();
-  const { logout } = useSession();
-  const currentUser = getUser(locale);
+  const { session, logout } = useSession();
+  const currentUser = session?.user ?? getUser(locale);
   const company = getCompany();
   const roleLabel =
     currentUser.accountRole === "admin"

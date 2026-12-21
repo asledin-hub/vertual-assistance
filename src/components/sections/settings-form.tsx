@@ -152,10 +152,11 @@ export function SettingsForm() {
   const { toast } = useToast();
   const { session } = useSession();
   const canEdit = isAdmin(session);
+  const currentUser = session?.user ?? getUser(locale);
   const [preferences, setPreferences] = useState(seedPreferences);
   const [accounts, setAccounts] = useState(seedAccounts);
   const [profile, setProfile] = useState<ProfileDraft>(() =>
-    profileFromUser(getUser(locale)),
+    profileFromUser(session?.user ?? getUser(locale)),
   );
   const [profileDraft, setProfileDraft] = useState<ProfileDraft>(profile);
   const [profileErrors, setProfileErrors] = useState<ProfileErrors>({});
@@ -442,8 +443,6 @@ export function SettingsForm() {
     const adminEmails = ["alex@northwind.studio"];
     return adminEmails.includes(normalizedEmail) ? "admin" : "member";
   }
-
-  const currentUser = getUser(locale);
 
   return (
     <div className="space-y-3 sm:space-y-4">

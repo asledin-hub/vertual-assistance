@@ -2,10 +2,12 @@
 
 import { getUser } from "@/lib/mock/user";
 import { useI18n } from "@/i18n/provider";
+import { useSession } from "@/components/shell/auth-context";
 
 export function AssistantStatus() {
   const { locale, t } = useI18n();
-  const currentUser = getUser(locale);
+  const { session } = useSession();
+  const currentUser = session?.user ?? getUser(locale);
 
   return (
     <div className="hidden items-center gap-2.5 rounded-full border border-white/70 bg-white/70 py-1.5 ps-3 pe-2 shadow-[0_12px_36px_-30px_rgba(8,21,60,0.65)] backdrop-blur-md xl:flex">

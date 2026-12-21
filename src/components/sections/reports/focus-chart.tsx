@@ -34,7 +34,7 @@ export function FocusChart({
     t("reports.chart.minutesShort").replace("{count}", String(count));
 
   return (
-    <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+    <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 print:break-inside-avoid print:bg-white print:shadow-none">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span className="flex size-9 items-center justify-center rounded-xl bg-[#edf1ff] text-[#3d5ff0]">
@@ -53,7 +53,7 @@ export function FocusChart({
         </span>
       </div>
 
-      <div className="scroll-thin mt-5 flex h-[200px] items-end gap-1.5 overflow-x-auto pb-0.5 sm:gap-3">
+      <div className="scroll-thin mt-5 flex h-[200px] items-end gap-1.5 overflow-x-auto pb-0.5 sm:gap-3 print:overflow-visible">
         {buckets.map((point) => {
           const height = Math.max(8, Math.round((point.minutes / peak) * 100));
           const best = point.minutes === peak;

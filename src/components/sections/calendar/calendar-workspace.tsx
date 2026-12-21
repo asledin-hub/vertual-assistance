@@ -57,22 +57,38 @@ type Pane =
       token: number;
     };
 
-export function CalendarWorkspace() {
+export function CalendarWorkspace({
+  initialEventId,
+}: {
+  initialEventId?: string;
+}) {
   const { locale, t } = useI18n();
   const { toast } = useToast();
 
+  const initialEvent = useMemo(
+    () =>
+      initialEventId
+        ? getEvents(locale).find((event) => event.id === initialEventId)
+        : undefined,
+    [initialEventId, locale],
+  );
+
   const [events, setEvents] = useState<CalendarEvent[]>(() => getEvents(locale));
   const [view, setView] = useState<CalendarView>("week");
-  const [anchor, setAnchor] = useState(TODAY_ISO);
-  const [selected, setSelected] = useState(TODAY_ISO);
+  const [anchor, setAnchor] = useState(initialEvent?.date ?? TODAY_ISO);
+  const [selected, setSelected] = useState(initialEvent?.date ?? TODAY_ISO);
   const [visible, setVisible] = useState<Record<EventKind, boolean>>({
     meeting: true,
     focus: true,
     personal: true,
   });
   const [starredOnly, setStarredOnly] = useState(false);
-  const [pane, setPane] = useState<Pane>({ type: "day" });
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [pane, setPane] = useState<Pane>(() =>
+    initialEvent
+      ? { type: "details", id: initialEvent.id }
+      : { type: "day" },
+  );
+  const [mobileOpen, setMobileOpen] = useState(Boolean(initialEvent));
 
   const filtered = useMemo(
     () =>

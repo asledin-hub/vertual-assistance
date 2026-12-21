@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Clock3, Lock, Palette, ShieldCheck } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { resolveLocale, type LocaleParams } from "@/i18n/server";
-import { getCompany, getUser } from "@/lib/mock/user";
+import { getCompany } from "@/lib/mock/user";
 import { PageHeader } from "@/components/shell/page-header";
 import { SectionShell } from "@/components/shell/section-shell";
 import { HeaderActions } from "@/components/shell/header-actions";
 import { PhaseNote } from "@/components/sections/phase-note";
 import { SettingsForm } from "@/components/sections/settings-form";
+import { WorkspaceAccessRole } from "@/components/sections/workspace-access-role";
 
 export async function generateMetadata({
   params,
@@ -26,11 +27,6 @@ export default async function SettingsPage({ params }: LocaleParams) {
   const locale = resolveLocale(localeParam);
   const dict = getDictionary(locale);
   const company = getCompany();
-  const currentUser = getUser(locale);
-  const accessRoleLabel =
-    currentUser.accountRole === "admin"
-      ? dict["common.roleAdmin"]
-      : dict["common.roleMember"];
 
   return (
     <SectionShell>
@@ -106,7 +102,7 @@ export default async function SettingsPage({ params }: LocaleParams) {
                   {dict["settings.workspace.accessRole"]}
                 </dt>
                 <dd className="rounded-full bg-[#edf1ff] px-2 py-0.5 font-bold text-[#3d5ff0]">
-                  {accessRoleLabel}
+                  <WorkspaceAccessRole />
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">

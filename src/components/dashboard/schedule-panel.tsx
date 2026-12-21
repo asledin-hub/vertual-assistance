@@ -8,7 +8,7 @@ import { formatTime, TODAY_ISO } from "@/lib/calendar";
 import { toneStyles } from "@/lib/tone";
 import { useFitCount } from "@/hooks/use-fit-count";
 import { Panel } from "@/components/ui/panel";
-import { useToast } from "@/components/ui/toast";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/i18n/provider";
 import { PanelHeader } from "./panel-header";
 import { PanelFooter } from "./panel-footer";
@@ -29,7 +29,6 @@ export function SchedulePanel({
   className?: string;
 }) {
   const { ref, fit } = useFitCount(items.length, ROW_HEIGHT);
-  const { toast } = useToast();
   const { locale, t } = useI18n();
 
   const prepCount = items.filter((event) => event.favorite).length;
@@ -63,15 +62,8 @@ export function SchedulePanel({
         <ul>
           {visible.map((event) => (
             <li key={event.id}>
-              <button
-                type="button"
-                onClick={() =>
-                  toast({
-                    title: event.title,
-                    description: `${formatTime(event.startMinutes, locale)} – ${formatTime(event.endMinutes, locale)} · ${event.location}`,
-                    tone: event.favorite ? "violet" : "blue",
-                  })
-                }
+              <LocalizedLink
+                href={`/calendar?event=${encodeURIComponent(event.id)}`}
                 className={cn(
                   "group flex h-[58px] w-full items-center gap-2 rounded-xl px-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
                   event.id === nextId ? "bg-[#f4f6ff]" : "hover:bg-[#f6f7ff]",
@@ -118,7 +110,7 @@ export function SchedulePanel({
                     {t("panel.calendar.next")}
                   </span>
                 ) : null}
-              </button>
+              </LocalizedLink>
             </li>
           ))}
         </ul>

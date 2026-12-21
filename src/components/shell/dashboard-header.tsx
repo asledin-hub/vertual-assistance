@@ -3,11 +3,13 @@
 import { CalendarDays, Sparkles } from "lucide-react";
 import { getUser } from "@/lib/mock/user";
 import { useI18n } from "@/i18n/provider";
+import { useSession } from "@/components/shell/auth-context";
 import { HeaderActions } from "./header-actions";
 
 export function DashboardHeader() {
   const { locale, t } = useI18n();
-  const currentUser = getUser(locale);
+  const { session } = useSession();
+  const currentUser = session?.user ?? getUser(locale);
 
   return (
     <header className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-5 mt-2 ">

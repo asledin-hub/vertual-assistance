@@ -26,7 +26,7 @@ export function CategoryBreakdown({
   const totalSaved = categories.reduce((sum, row) => sum + row.savedMinutes, 0);
 
   return (
-    <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
+    <section className="rounded-[24px] border border-white bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 print:break-inside-avoid print:bg-white print:shadow-none">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
           {t("reports.where.title")}
@@ -62,7 +62,7 @@ export function CategoryBreakdown({
                     <span className="truncate">{t(meta.labelKey)}</span>
                   </span>
                   <span className="shrink-0 text-[10.5px] font-medium text-ink-muted">
-                    {formatMinutes(row.minutes)} Â·{" "}
+                    {formatMinutes(row.minutes)} ·{" "}
                     {t("reports.where.count").replace(
                       "{count}",
                       String(row.count),
@@ -106,7 +106,7 @@ export function CategoryBreakdown({
             {t("reports.where.total")}
           </p>
           <p className="text-[11px] font-semibold text-ink-soft">
-            {formatMinutes(totalMinutes)} Â·{" "}
+            {formatMinutes(totalMinutes)} ·{" "}
             {t("reports.chart.savedTotal").replace(
               "{time}",
               formatMinutes(totalSaved),

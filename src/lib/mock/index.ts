@@ -114,6 +114,10 @@ export function getMockData(locale: Locale) {
 
   const undoneTasks = tasks.filter((task) => !task.done);
 
+  const focusEvent = favouriteEvents[0] ?? nextEvent;
+  const focusEmail = urgentEmails.find((item) => item.unread) ?? urgentEmails[0];
+  const focusTask = dueSoonTasks[0];
+
   const attentionMetrics: AttentionMetric[] = [
     {
       id: "email",
@@ -122,7 +126,9 @@ export function getMockData(locale: Locale) {
       value: totalEmailsHandled,
       attention: interpolate(labels.needReply, { count: urgentEmails.length }),
       attentionValue: urgentEmails.length,
-      href: "/email",
+      href: focusEmail
+        ? `/email?email=${encodeURIComponent(focusEmail.id)}`
+        : "/email",
       tone: "blue",
     },
     {
@@ -132,7 +138,9 @@ export function getMockData(locale: Locale) {
       value: totalEventsToday,
       attention: interpolate(labels.needPrep, { count: favouriteEvents.length }),
       attentionValue: favouriteEvents.length,
-      href: "/calendar",
+      href: focusEvent
+        ? `/calendar?event=${encodeURIComponent(focusEvent.id)}`
+        : "/calendar",
       tone: "violet",
     },
     {
@@ -144,15 +152,14 @@ export function getMockData(locale: Locale) {
         count: dueSoonTasks.length,
       }),
       attentionValue: dueSoonTasks.length,
-      href: "/tasks",
+      href: focusTask
+        ? `/tasks?task=${encodeURIComponent(focusTask.id)}`
+        : "/tasks",
       tone: "amber",
     },
   ];
 
   const focusItems: FocusItem[] = [];
-  const focusEvent = favouriteEvents[0] ?? nextEvent;
-  const focusEmail = urgentEmails.find((item) => item.unread) ?? urgentEmails[0];
-  const focusTask = dueSoonTasks[0];
 
   if (focusEvent) {
     focusItems.push({
@@ -163,7 +170,7 @@ export function getMockData(locale: Locale) {
       meta: `${formatTime(focusEvent.startMinutes, locale)} · ${focusEvent.location}`,
       time: formatTime(focusEvent.startMinutes, locale),
       tone: "blue",
-      href: "/calendar",
+      href: `/calendar?event=${encodeURIComponent(focusEvent.id)}`,
     });
   }
 
@@ -176,7 +183,7 @@ export function getMockData(locale: Locale) {
       meta: `${focusEmail.sender} · ${focusEmail.time}`,
       time: focusEmail.time,
       tone: "rose",
-      href: "/email",
+      href: `/email?email=${encodeURIComponent(focusEmail.id)}`,
     });
   }
 
@@ -189,7 +196,7 @@ export function getMockData(locale: Locale) {
       meta: interpolate(labels.tasksDueIn48, { count: dueSoonTasks.length }),
       time: dueShort(focusTask, locale),
       tone: "amber",
-      href: "/tasks",
+      href: `/tasks?task=${encodeURIComponent(focusTask.id)}`,
     });
   }
 

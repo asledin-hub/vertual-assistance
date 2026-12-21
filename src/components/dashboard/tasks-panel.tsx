@@ -9,6 +9,7 @@ import { getProjects } from "@/lib/mock/tasks";
 import { cn } from "@/lib/utils";
 import { useFitCount } from "@/hooks/use-fit-count";
 import { Panel } from "@/components/ui/panel";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useToast } from "@/components/ui/toast";
 import { useI18n } from "@/i18n/provider";
 import { PanelHeader } from "./panel-header";
@@ -103,16 +104,29 @@ export function TasksPanel({
       <div ref={ref} className="mt-1.5 min-h-0 flex-1 overflow-hidden px-1.5">
         <ul>
           {visible.map((task) => (
-            <li key={task.id}>
+            <li
+              key={task.id}
+              className="group flex h-[52px] items-center gap-2 rounded-xl px-2 transition-colors hover:bg-[#f6f7ff]"
+            >
               <button
                 type="button"
                 onClick={() => toggleTask(task)}
                 aria-pressed={task.done}
-                className="group flex h-[52px] w-full items-center gap-2.5 rounded-xl px-2 text-start transition-colors hover:bg-[#f6f7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
+                aria-label={
+                  task.done
+                    ? t("tasks.details.reopen")
+                    : t("tasks.details.complete")
+                }
+                title={
+                  task.done
+                    ? t("tasks.details.reopen")
+                    : t("tasks.details.complete")
+                }
+                className="flex size-[18px] shrink-0 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
               >
                 <span
                   className={cn(
-                    "flex size-[18px] shrink-0 items-center justify-center rounded-[6px] border transition-colors",
+                    "flex size-full items-center justify-center rounded-[6px] border transition-colors",
                     task.done
                       ? "border-[#2fa873] bg-[#2fa873] text-white"
                       : "border-[#d6d9e8] bg-white group-hover:border-primary/50",
@@ -122,7 +136,12 @@ export function TasksPanel({
                     <Check className="size-3" strokeWidth={3} />
                   ) : null}
                 </span>
+              </button>
 
+              <LocalizedLink
+                href={`/tasks?task=${encodeURIComponent(task.id)}`}
+                className="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-xl px-1 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25"
+              >
                 <span className="min-w-0 flex-1">
                   <span
                     className={cn(
@@ -151,7 +170,7 @@ export function TasksPanel({
                     className="size-1.5 shrink-0 rounded-full bg-[#e0a63c]"
                   />
                 ) : null}
-              </button>
+              </LocalizedLink>
             </li>
           ))}
         </ul>

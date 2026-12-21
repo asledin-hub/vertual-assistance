@@ -18,9 +18,17 @@ export async function generateMetadata({
   };
 }
 
-export default async function TasksPage({ params }: LocaleParams) {
+export default async function TasksPage({
+  params,
+  searchParams,
+}: LocaleParams & {
+  searchParams: Promise<{ task?: string | string[] }>;
+}) {
   const { locale } = await params;
-  const dict = getDictionary(resolveLocale(locale));
+  const { task } = await searchParams;
+  const resolvedLocale = resolveLocale(locale);
+  const initialTaskId = typeof task === "string" ? task : undefined;
+  const dict = getDictionary(resolvedLocale);
 
   return (
     <SectionShell className="lg:overflow-hidden">
@@ -31,7 +39,10 @@ export default async function TasksPage({ params }: LocaleParams) {
         actions={<HeaderActions />}
       />
 
-      <TasksWorkspace key={resolveLocale(locale)} />
+      <TasksWorkspace
+        key={`${resolvedLocale}:${initialTaskId ?? ""}`}
+        initialTaskId={initialTaskId}
+      />
     </SectionShell>
   );
 }

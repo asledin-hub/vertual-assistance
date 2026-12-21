@@ -19,10 +19,18 @@ export async function generateMetadata({
   };
 }
 
-export default async function EmailPage({ params }: LocaleParams) {
+export default async function EmailPage({
+  params,
+  searchParams,
+}: LocaleParams & {
+  searchParams: Promise<{ email?: string | string[] }>;
+}) {
   const { locale } = await params;
-  const dict = getDictionary(resolveLocale(locale));
-  const data = getMockData(resolveLocale(locale));
+  const { email } = await searchParams;
+  const resolvedLocale = resolveLocale(locale);
+  const initialEmailId = typeof email === "string" ? email : undefined;
+  const dict = getDictionary(resolvedLocale);
+  const data = getMockData(resolvedLocale);
 
   return (
     <SectionShell className="lg:overflow-hidden">
@@ -34,8 +42,9 @@ export default async function EmailPage({ params }: LocaleParams) {
       />
 
       <EmailWorkspace
-        key={resolveLocale(locale)}
+        key={`${resolvedLocale}:${initialEmailId ?? ""}`}
         totalHandled={data.totalEmailsHandled}
+        initialEmailId={initialEmailId}
       />
     </SectionShell>
   );
