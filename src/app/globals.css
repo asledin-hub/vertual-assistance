@@ -100,6 +100,19 @@
   a {
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Arabic (RTL) uses Cairo; Latin (LTR) uses Poppins */
+  [dir="rtl"] {
+    --font-sans: var(--font-cairo), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-cairo), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] .font-display {
+    letter-spacing: normal;
+  }
 }
 
 @layer components {
@@ -174,20 +187,6 @@
     scroll-behavior: auto !important;
   }
 }
-
-/* Arabic reads better without the tight Latin display tracking. */
-[dir="rtl"] {
-  --font-sans: var(--font-cairo), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cairo), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-}
-
-[dir="rtl"] h1,
-[dir="rtl"] h2,
-[dir="rtl"] h3,
-[dir="rtl"] .font-display {
-  letter-spacing: normal;
-}
-
 
 @media print {
   body { background: #fff !important; }
