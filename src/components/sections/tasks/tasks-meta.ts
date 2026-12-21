@@ -15,6 +15,12 @@ export const smartLists: {
   tone: Tone;
 }[] = [
   {
+    id: "all",
+    labelKey: "tasks.smart.all",
+    hintKey: "tasks.smart.allHint",
+    tone: "blue",
+  },
+  {
     id: "myday",
     labelKey: "tasks.smart.myday",
     hintKey: "tasks.smart.mydayHint",

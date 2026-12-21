@@ -7,6 +7,7 @@ import { addDays, formatDayShort, formatTime, TODAY_ISO } from "./calendar";
  */
 
 export type TaskSmartList =
+  | "all"
   | "myday"
   | "today"
   | "week"
@@ -77,6 +78,8 @@ export function subtaskProgress(task: Task): { done: number; total: number } {
 
 export function filterTasks(tasks: Task[], list: TaskSmartList): Task[] {
   switch (list) {
+    case "all":
+      return tasks;
     case "myday":
       return tasks.filter((task) => !task.done && task.myDay);
     case "today":
@@ -148,6 +151,7 @@ export function groupTasks(tasks: Task[]): TaskGroups[] {
 }
 
 export interface TaskCounts {
+  all: number;
   open: number;
   today: number;
   week: number;
@@ -159,6 +163,7 @@ export interface TaskCounts {
 
 export function taskCounts(tasks: Task[]): TaskCounts {
   return {
+    all: tasks.length,
     open: tasks.filter((task) => !task.done).length,
     today: tasks.filter(isDueToday).length,
     week: tasks.filter(isDueThisWeek).length,

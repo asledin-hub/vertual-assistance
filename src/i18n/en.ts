@@ -394,6 +394,8 @@ export const en = {
   "tasks.description":
     "A living short list: group it, filter it, and let Aria shape the day when plans shift.",
   "tasks.smart.title": "Smart lists",
+  "tasks.smart.all": "All tasks",
+  "tasks.smart.allHint": "Everything, including completed",
   "tasks.smart.myday": "My day",
   "tasks.smart.mydayHint": "Aria's short list for today",
   "tasks.smart.today": "Today",

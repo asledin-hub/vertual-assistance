@@ -396,6 +396,8 @@ export const ar: Dictionary = {
   "tasks.description":
     "قائمة قصيرة حيّة: جمّعها، صفّها، ودع آريا ترتّب اليوم عندما تتغيّر الخطط.",
   "tasks.smart.title": "القوائم الذكية",
+  "tasks.smart.all": "كل المهام",
+  "tasks.smart.allHint": "كل شيء بما في ذلك المكتملة",
   "tasks.smart.myday": "يومي",
   "tasks.smart.mydayHint": "قائمة آريا القصيرة لليوم",
   "tasks.smart.today": "اليوم",

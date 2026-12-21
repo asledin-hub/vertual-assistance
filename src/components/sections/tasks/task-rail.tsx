@@ -5,6 +5,7 @@ import {
   CalendarRange,
   CheckCircle2,
   CheckCheck,
+  Layers,
   ListTodo,
   Sparkles,
   Star,
@@ -19,6 +20,7 @@ import { useI18n } from "@/i18n/provider";
 import { smartLists, type TaskFilter } from "./tasks-meta";
 
 const smartIcons: Record<TaskSmartList, typeof Sun> = {
+  all: Layers,
   myday: Sun,
   today: CalendarDays,
   week: CalendarRange,

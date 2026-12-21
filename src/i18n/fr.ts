@@ -401,6 +401,8 @@ export const fr: Dictionary = {
   "tasks.description":
     "Une liste courte et vivante : regroupez, filtrez, et laissez Aria façonner la journée quand les plans changent.",
   "tasks.smart.title": "Listes intelligentes",
+  "tasks.smart.all": "Toutes les tâches",
+  "tasks.smart.allHint": "Tout, y compris les tâches terminées",
   "tasks.smart.myday": "Ma journée",
   "tasks.smart.mydayHint": "La liste courte d'Aria pour aujourd'hui",
   "tasks.smart.today": "Aujourd'hui",

@@ -61,30 +61,19 @@ export function TasksWorkspace({
 
   const projects = useMemo(() => getProjects(locale), [locale]);
   const [tasks, setTasks] = useState<Task[]>(() => getTasks(locale));
-  const [filter, setFilter] = useState<TaskFilter>(() => {
-    if (initialTaskId) {
-      const seed = getTasks(locale);
-      const target = seed.find((task) => task.id === initialTaskId);
-      if (target) {
-        const inMyDay = filterTasks(seed, "myday").some(
-          (task) => task.id === target.id,
-        );
-        if (!inMyDay) {
-          return { type: "project", projectId: target.projectId };
-        }
-      }
-    }
-    return { type: "smart", list: "myday" };
+  const [filter, setFilter] = useState<TaskFilter>({
+    type: "smart",
+    list: "all",
   });
   const [sort, setSort] = useState<TaskSort>("due");
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<"list" | "board">("list");
+  const [view, setView] = useState<"list" | "board">("board");
   const [selectedId, setSelectedId] = useState<string | null>(() => {
     const seed = getTasks(locale);
     if (initialTaskId && seed.some((task) => task.id === initialTaskId)) {
       return initialTaskId;
     }
-    const sorted = sortTasks(filterTasks(seed, "myday"), "due");
+    const sorted = sortTasks(filterTasks(seed, "all"), "due");
     return sorted[0]?.id ?? null;
   });
   const [draft, setDraft] = useState<Task | null>(null);
